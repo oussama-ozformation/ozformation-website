@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OZformation - Formation Comptabilité Suisse | Coaching & Ateliers</title>
-    <meta name="description" content="OZformation - Expert en comptabilité suisse. Formation, coaching et ateliers spécialisés en paie, TVA et gestion comptable. 50 CHF/période, 80 CHF/heure coaching.">
+    <title>OZformation - Formation Comptabilité Suisse | Niveaux Débutant & Confirmé</title>
+    <meta name="description" content="OZformation - Expert en comptabilité suisse. Formation par niveaux (Débutant & Confirmé). 50 CHF/période.">
     <style>
         * {
             margin: 0;
@@ -25,6 +25,8 @@
             --text-secondary: #999;
             --border: rgba(218, 165, 32, 0.3);
             --accent: rgba(218, 165, 32, 0.1);
+            --beginner: #3498db;
+            --advanced: #e74c3c;
         }
 
         body {
@@ -32,9 +34,22 @@
             background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
             color: var(--text-main);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* ===== HEADER NAVIGATION ===== */
+        /* Images responsive universelles */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Aucun élément ne déborde */
+        * {
+            max-width: 100%;
+        }
+
+        /* ===== HEADER ===== */
         header {
             background: rgba(10, 10, 10, 0.95);
             border-bottom: 1px solid var(--border);
@@ -47,10 +62,12 @@
         .header-content {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 1rem 2rem;
+            padding: 0.75rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
         .logo {
@@ -61,14 +78,28 @@
             cursor: pointer;
         }
 
-        .logo:hover {
-            transform: scale(1.02);
-        }
-
         nav {
             display: flex;
-            gap: 2.5rem;
+            gap: 0.5rem;
             list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                width: 100%;
+                gap: 0.4rem;
+                justify-content: flex-start;
+            }
+            nav button {
+                font-size: 0.78rem !important;
+                padding: 0.3rem 0.5rem;
+            }
+            .cart-icon {
+                font-size: 0.78rem;
+                padding: 0.3rem 0.6rem;
+            }
         }
 
         nav button {
@@ -100,8 +131,9 @@
             border-radius: 50px;
             color: var(--primary);
             font-weight: 600;
-            margin-left: 1rem;
+            margin-left: 0;
             position: relative;
+            white-space: nowrap;
         }
 
         .cart-count {
@@ -120,71 +152,7 @@
             font-weight: 700;
         }
 
-        /* ===== HERO SECTION ===== */
-        .hero {
-            position: relative;
-            height: 500px;
-            background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.8));
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-            animation: slideDown 0.8s ease-out;
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            color: var(--primary);
-            font-weight: 500;
-            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
-            animation: slideUp 0.8s ease-out 0.2s both;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: var(--primary);
-            color: var(--bg-dark);
-            padding: 0.85rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: all 0.3s ease;
-            border: 2px solid var(--primary);
-            cursor: pointer;
-            animation: slideUp 0.8s ease-out 0.4s both;
-        }
-
-        .cta-button:hover {
-            background: transparent;
-            color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.3);
-        }
-
-        /* ===== PAGE SECTIONS ===== */
+        /* ===== PAGES ===== */
         .page {
             display: none;
             animation: fadeIn 0.5s ease-out;
@@ -226,10 +194,76 @@
             background: linear-gradient(90deg, transparent, var(--primary), transparent);
         }
 
+        /* ===== MODULES PAGE LAYOUT ===== */
+        @media (min-width: 900px) {
+            .modules-page-layout {
+                grid-template-columns: 1fr 320px !important;
+            }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.8));
+            background-size: cover;
+            background-position: center top;
+            background-attachment: scroll;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+            overflow: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        .hero-content {
+            padding: 1rem;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 0.85rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.3);
+        }
+
         /* ===== MODULES GRID ===== */
         .modules-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: 1fr;
             gap: 2rem;
             margin-bottom: 3rem;
         }
@@ -239,32 +273,15 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 2rem;
-            cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
-        }
-
-        .module-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(218, 165, 32, 0.1), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .module-card:hover::before {
-            left: 100%;
         }
 
         .module-card:hover {
             border-color: var(--primary);
             transform: translateY(-8px);
             box-shadow: 0 20px 40px rgba(218, 165, 32, 0.2);
-            background: linear-gradient(135deg, rgba(218, 165, 32, 0.15), rgba(218, 165, 32, 0.08));
         }
 
         .module-number {
@@ -288,273 +305,149 @@
             margin-bottom: 0.8rem;
         }
 
-        .module-duration {
+        .module-total {
             font-size: 0.9rem;
             color: var(--text-secondary);
-            margin-bottom: 1rem;
-            display: flex;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ===== LEVEL STYLES ===== */
+        .levels-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 1rem;
-            flex-wrap: wrap;
         }
 
-        .module-description {
-            color: #ccc;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-        .module-price {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .module-topics {
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-        }
-
-        .module-card.expanded .module-topics {
-            max-height: 500px;
-        }
-
-        .topic-item {
-            padding: 0.4rem 0;
-            color: #bbb;
-            font-size: 0.9rem;
-        }
-
-        .topic-item::before {
-            content: '▸ ';
-            color: var(--primary);
-            font-weight: bold;
-            margin-right: 0.5rem;
-        }
-
-        .btn-reserve {
-            background: var(--primary);
-            color: var(--bg-dark);
-            border: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
+        .level-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid;
+            border-radius: 8px;
+            padding: 1.2rem;
             transition: all 0.3s ease;
-            width: 100%;
-            margin-top: 1rem;
         }
 
-        .btn-reserve:hover {
-            background: var(--primary-dark);
+        .level-card:hover {
+            background: rgba(0, 0, 0, 0.5);
             transform: translateY(-2px);
         }
 
-        .btn-reserve.added {
-            background: #27ae60;
+        .level-beginner {
+            border-left-color: var(--beginner);
         }
 
-        /* ===== SPECIALIZATIONS ===== */
-        .specializations {
-            background: var(--accent);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-top: 3rem;
+        .level-advanced {
+            border-left-color: var(--advanced);
         }
 
-        .spec-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .spec-card {
-            background: rgba(10, 10, 10, 0.5);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .spec-card:hover {
-            border-color: var(--primary);
-            background: rgba(10, 10, 10, 0.8);
-            transform: translateY(-4px);
-        }
-
-        .spec-title {
-            color: var(--primary);
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .spec-hours {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
             margin-bottom: 0.8rem;
         }
 
-        .spec-price {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        /* ===== CONTACT FORM ===== */
-        .contact-section {
-            background: linear-gradient(135deg, var(--accent), rgba(218, 165, 32, 0.05));
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 3rem;
-            margin: 3rem 0;
-        }
-
-        .contact-section h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .contact-section p {
-            color: #ccc;
-            margin-bottom: 2rem;
-            font-size: 1.05rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 0.8rem;
-            background: rgba(218, 165, 32, 0.05);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: var(--text-main);
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 10px rgba(218, 165, 32, 0.2);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .btn-submit {
-            background: var(--primary);
-            color: var(--bg-dark);
-            padding: 0.85rem 2.5rem;
-            border: none;
+        .level-badge {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
             border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .badge-beginner {
+            background: var(--beginner);
+        }
+
+        .badge-advanced {
+            background: var(--advanced);
+        }
+
+        .level-title {
             font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-            max-width: 300px;
+            font-size: 0.95rem;
+            color: var(--text-main);
         }
 
-        .btn-submit:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.3);
+        .level-details {
+            font-size: 0.85rem;
+            color: #bbb;
+            margin-bottom: 0.8rem;
         }
 
-        /* ===== NEWSLETTER/INFO ===== */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+        .level-details p {
+            margin: 0.2rem 0;
         }
 
-        .info-card {
-            background: var(--accent);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.3s ease;
+        .level-topics {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 0.6rem;
         }
 
-        .info-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-4px);
-        }
-
-        .info-card h3 {
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .info-card p, .info-card ul {
-            color: #ccc;
-            line-height: 1.8;
-            margin-bottom: 0.5rem;
-        }
-
-        .info-card ul {
+        .level-topics li {
+            margin: 0.3rem 0;
             list-style: none;
-            padding-left: 0;
         }
 
-        .info-card li {
-            padding: 0.3rem 0;
-        }
-
-        .info-card li::before {
-            content: '✓ ';
+        .level-topics li::before {
+            content: '▸ ';
             color: var(--primary);
             font-weight: bold;
-            margin-right: 0.5rem;
+            margin-right: 0.4rem;
         }
 
-        .info-card a {
+        .level-price {
+            font-size: 0.95rem;
+            font-weight: 700;
             color: var(--primary);
-            text-decoration: none;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(218, 165, 32, 0.2);
+        }
+
+        .btn-add-level {
+            background: var(--primary);
+            color: var(--bg-dark);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
             font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            width: 100%;
             transition: all 0.3s ease;
         }
 
-        .info-card a:hover {
-            text-decoration: underline;
+        .btn-add-level:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
         }
 
-        /* ===== SUPPORTS/PANIER ===== */
+        .btn-add-level.added {
+            background: #27ae60;
+        }
+
+        /* ===== CART ===== */
         .cart-summary {
             background: var(--accent);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 2rem;
+            padding: 1.5rem;
             position: sticky;
-            top: 100px;
-            margin-bottom: 3rem;
+            top: 80px;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .cart-summary {
+                position: static;
+                order: -1;
+                margin-bottom: 1.5rem;
+            }
         }
 
         .cart-summary h3 {
@@ -577,11 +470,23 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
         }
 
         .cart-item-name {
             color: var(--text-main);
             font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-level {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
         }
 
         .cart-item-price {
@@ -595,11 +500,7 @@
             color: #e74c3c;
             cursor: pointer;
             font-weight: 600;
-            transition: all 0.2s;
-        }
-
-        .cart-item-remove:hover {
-            transform: scale(1.2);
+            margin-left: 1rem;
         }
 
         .cart-total {
@@ -634,106 +535,35 @@
             opacity: 0.6;
         }
 
-        /* ===== SUBSCRIPTION BOX ===== */
-        .subscription-box {
-            background: linear-gradient(135deg, var(--accent), rgba(218, 165, 32, 0.05));
-            border: 2px solid var(--primary);
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--accent);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 2.5rem;
-            text-align: center;
+            padding: 3rem;
             margin: 3rem 0;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
         }
 
-        .subscription-box h2 {
-            color: var(--primary);
+        .about h2 {
             font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about p {
             margin-bottom: 1rem;
-        }
-
-        .subscription-price {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 1rem 0;
-        }
-
-        .subscription-price small {
-            font-size: 1rem;
-            color: var(--text-secondary);
-        }
-
-        .subscription-features {
-            list-style: none;
-            margin: 2rem 0;
-            text-align: left;
-        }
-
-        .subscription-features li {
-            padding: 0.8rem 0;
             color: #ccc;
-            border-bottom: 1px solid var(--border);
+            font-size: 1rem;
+            line-height: 1.8;
         }
 
-        .subscription-features li::before {
-            content: '✓ ';
-            color: var(--primary);
-            font-weight: bold;
-            margin-right: 1rem;
+        .about ul {
+            margin-left: 2rem;
+            color: #ccc;
         }
 
-        .subscription-features li:last-child {
-            border-bottom: none;
-        }
-
-        .btn-subscribe {
-            background: var(--primary);
-            color: var(--bg-dark);
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            cursor: pointer;
-            margin-top: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-subscribe:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.3);
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            background: rgba(10, 10, 10, 0.95);
-            border-top: 1px solid var(--border);
-            padding: 2rem;
-            text-align: center;
-            color: var(--text-secondary);
-            margin-top: 4rem;
-        }
-
-        footer p {
-            margin: 0.5rem 0;
-        }
-
-        .footer-brand {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
+        .about li {
+            margin-bottom: 0.8rem;
         }
 
         /* ===== STATS ===== */
@@ -770,112 +600,88 @@
             margin-top: 0.5rem;
         }
 
-        /* ===== ABOUT SECTION ===== */
-        .about {
-            background: var(--accent);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 3rem;
-            margin: 3rem 0;
-        }
-
-        .about h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-        }
-
-        .about p {
-            margin-bottom: 1rem;
-            color: #ccc;
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        .about ul {
-            margin-left: 2rem;
-            color: #ccc;
-        }
-
-        .about li {
-            margin-bottom: 0.8rem;
-        }
-
-        .about strong {
-            color: var(--primary);
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .hero {
-                height: 350px;
-            }
-
-            .hero-content h1 {
-                font-size: 2.2rem;
-            }
-
-            .hero-content p {
-                font-size: 1.1rem;
-            }
-
-            nav {
-                gap: 1rem;
-                font-size: 0.85rem;
-            }
-
-            .modules-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .about, .contact-section, .subscription-box {
-                padding: 2rem;
-            }
-
-            .cart-summary {
-                position: static;
-            }
-
-            .header-content {
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-
-            nav {
-                width: 100%;
-                order: 3;
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            nav button {
-                text-align: left;
-            }
-
-            .cart-icon {
-                margin-left: 0;
-            }
-        }
-
-        /* ===== UTILS ===== */
-        .hidden {
-            display: none !important;
-        }
-
-        .text-center {
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
             text-align: center;
+            color: var(--text-secondary);
+            margin-top: 4rem;
         }
 
-        .mt-3 {
-            margin-top: 3rem;
+        footer p {
+            margin: 0.5rem 0;
         }
 
-        .mb-2 {
-            margin-bottom: 2rem;
+        .footer-brand {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ===== RESPONSIVE MOBILE ===== */
+
+        /* ---- Tablette 768px ---- */
+        @media (max-width: 768px) {
+            .hero { height: 280px; }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content p  { font-size: 1.1rem; }
+
+            .section-title { font-size: 1.6rem; margin-bottom: 1.5rem; }
+            .container { padding: 1.5rem 1rem; }
+
+            .modules-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            .levels-container { grid-template-columns: 1fr; gap: 0.8rem; }
+
+            .module-card { padding: 1.2rem; }
+
+            .about { padding: 1.2rem; margin: 1.2rem 0; }
+            .about h2 { font-size: 1.4rem; }
+
+            .stats { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .stat-number { font-size: 1.8rem; }
+
+            .cart-summary { position: static; margin-bottom: 1.5rem; }
+        }
+
+        /* ---- Mobile 480px ---- */
+        @media (max-width: 480px) {
+            .hero { height: 240px; }
+            .hero-content h1 { font-size: 1.6rem; letter-spacing: 1px; }
+            .hero-content p  { font-size: 0.95rem; margin-bottom: 1.2rem; }
+            .cta-button { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+
+            .section-title { font-size: 1.35rem; }
+
+            .logo { font-size: 1.4rem; letter-spacing: 1px; }
+
+            .module-card { padding: 1rem; border-radius: 8px; }
+            .module-number { width: 38px; height: 38px; font-size: 0.95rem; }
+            .module-title { font-size: 1rem; }
+
+            .level-card { padding: 0.9rem; }
+            .level-badge { font-size: 0.7rem; padding: 0.2rem 0.5rem; }
+            .level-title { font-size: 0.85rem; }
+            .btn-add-level { padding: 0.6rem; font-size: 0.85rem; }
+
+            .stats { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+            .stat { padding: 1rem 0.5rem; }
+            .stat-number { font-size: 1.5rem; }
+            .stat-label { font-size: 0.75rem; }
+
+            .about { padding: 1rem; border-radius: 8px; }
+            .about h2 { font-size: 1.2rem; }
+
+            footer { padding: 1.2rem 1rem; font-size: 0.85rem; }
+        }
+
+        /* ---- Très petit mobile 360px ---- */
+        @media (max-width: 360px) {
+            .hero { height: 200px; }
+            .hero-content h1 { font-size: 1.3rem; }
+            .hero-content p  { font-size: 0.85rem; }
+            .section-title { font-size: 1.2rem; }
+            .container { padding: 1rem 0.75rem; }
         }
     </style>
 </head>
@@ -887,10 +693,9 @@
             <nav>
                 <button class="nav-btn active" data-page="accueil" onclick="showPage('accueil')">Accueil</button>
                 <button class="nav-btn" data-page="modules" onclick="showPage('modules')">Modules</button>
-                <button class="nav-btn" data-page="contact" onclick="showPage('contact')">Contact & Réservations</button>
-                <button class="nav-btn" data-page="newsletter" onclick="showPage('newsletter')">Newsletter & Infos</button>
-                <button class="nav-btn" data-page="supports" onclick="showPage('supports')">Supports</button>
-                <button class="cart-icon" onclick="showPage('supports')">
+                <button class="nav-btn" data-page="contact" onclick="showPage('contact')">Contact</button>
+                <button class="nav-btn" data-page="newsletter" onclick="showPage('newsletter')">Infos</button>
+                <button class="cart-icon" onclick="showPage('modules')">
                     🛒 Panier
                     <span class="cart-count" id="cart-count" style="display: none;">0</span>
                 </button>
@@ -902,11 +707,9 @@
     <div id="page-accueil" class="page active">
         <section class="hero">
             <div class="hero-content">
-                <div>
-                    <h1>OZformation</h1>
-                    <p>La comptabilité pour tous</p>
-                    <button class="cta-button" onclick="showPage('modules')">Découvrir les Modules</button>
-                </div>
+                <h1>OZformation</h1>
+                <p>Comptabilité Suisse • Débutant & Confirmé</p>
+                <button class="cta-button" onclick="showPage('modules')">Découvrir les Modules</button>
             </div>
         </section>
 
@@ -914,52 +717,47 @@
             <section class="about">
                 <h2>Bienvenue chez OZformation</h2>
                 <p>
-                    <strong>OZformation</strong> est votre expert en comptabilité suisse, basé à Genève. Avec plus de 13 années d'expérience en paie suisse, TVA, clôtures annuelles et gestion comptable globale, nous proposons une formation structurée, pragmatique et directement applicable.
+                    <strong>OZformation</strong> propose une formation complète en comptabilité suisse avec une <strong>structure progressive en 2 niveaux</strong> : Débutant et Confirmé.
                 </p>
                 <p>
-                    Notre approche combine <strong>rigueur technique</strong> et <strong>accessibilité pédagogique</strong>. Que vous soyez futur assistant comptable, indépendant en herbe ou professionnel en reconversion, notre cursus couvre tous les aspects de la comptabilité suisse moderne.
+                    13 années d'expérience, 5 ans de formation. Chaque module se divise en deux parties pour une progression naturelle et efficace.
                 </p>
-                <p style="margin-top: 1.5rem; font-size: 1.1rem;"><strong>Nos tarifs :</strong></p>
+                <p style="margin-top: 1.5rem; font-size: 1.1rem;"><strong>Structure Tarifaire :</strong></p>
                 <ul>
-                    <li><strong>50 CHF</strong> par période de 45 minutes (modules)</li>
-                    <li><strong>80 CHF</strong> par heure de coaching individuel ou entretien</li>
-                    <li><strong>19.90 CHF/mois</strong> accès illimité aux supports (vidéos, PDF)</li>
-                </ul>
-            </section>
-
-            <section class="about" style="margin-top: 2rem;">
-                <h2>Nos Formats de Formation</h2>
-                <ul>
-                    <li><strong style="color: var(--primary);">Ateliers collectifs</strong> — Immersion intensive en petits groupes, apprentissage collaboratif</li>
-                    <li><strong style="color: var(--primary);">Coaching individuel</strong> — Parcours personnalisé selon votre contexte et objectifs</li>
-                    <li><strong style="color: var(--primary);">Accès Supports en ligne</strong> — Vidéos, PDF, ressources à consulter 24/7</li>
+                    <li><strong>50 CHF</strong> par période de 45 minutes</li>
+                    <li><strong>Niveau Débutant</strong> : 3-4 périodes généralement</li>
+                    <li><strong>Niveau Confirmé</strong> : 2-4 périodes généralement</li>
+                    <li><strong>80 CHF</strong> par heure de coaching</li>
                 </ul>
             </section>
 
             <div class="stats">
                 <div class="stat">
-                    <div class="stat-number">17</div>
-                    <div class="stat-label">Modules fondamentaux</div>
+                    <div class="stat-number">34</div>
+                    <div class="stat-label">Sous-modules (2 niveaux chacun)</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-number">5</div>
-                    <div class="stat-label">Spécialisations paie</div>
+                    <div class="stat-number">17 + 5</div>
+                    <div class="stat-label">Modules + Spécialisations</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-number">118</div>
-                    <div class="stat-label">Périodes (45 min)</div>
+                    <div class="stat-number">236</div>
+                    <div class="stat-label">Périodes totales</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-number">13</div>
-                    <div class="stat-label">Années d'expérience</div>
+                    <div class="stat-number">2 Niveaux</div>
+                    <div class="stat-label">Débutant & Confirmé</div>
                 </div>
             </div>
 
-            <section class="contact-section">
-                <h2>Prêt à Progresser ?</h2>
-                <p>Explorez nos modules, réservez une formation ou discutez de vos besoins spécifiques.</p>
-                <button class="cta-button" onclick="showPage('modules')" style="margin-right: 1rem;">Explorer les Modules</button>
-                <button class="cta-button" style="background: transparent; color: var(--primary);" onclick="showPage('contact')">Nous Contacter</button>
+            <section class="about" style="margin-top: 2rem;">
+                <h2>Avantages de la Structure par Niveaux</h2>
+                <ul>
+                    <li><strong>Progression Graduelle</strong> : Commencez par les fondamentaux</li>
+                    <li><strong>Flexibilité</strong> : Achetez chaque niveau indépendamment</li>
+                    <li><strong>Clarté</strong> : Savez exactement ce que vous maîtriserez</li>
+                    <li><strong>Validation</strong> : Certificats par niveau de compétence</li>
+                </ul>
             </section>
         </div>
     </div>
@@ -967,332 +765,94 @@
     <!-- ===== PAGE: MODULES ===== -->
     <div id="page-modules" class="page">
         <div class="container">
-            <h2 class="section-title">Notre Programme de Formation</h2>
+            <h2 class="section-title">Programme de Formation</h2>
             <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.05rem;">
-                17 modules fondamentaux + 5 spécialisations • 118 périodes de 45 min • 88.5 heures complètes
+                Chaque module se divise en 2 niveaux : Débutant (fondamentaux) + Confirmé (approfondissement)
             </p>
 
-            <div class="modules-grid" id="modules-container">
-                <!-- Modules will be inserted by JavaScript -->
-            </div>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 1400px; margin: 0 auto;" class="modules-page-layout">
+                <!-- MODULES SECTION -->
+                <div>
+                    <div class="modules-grid" id="modules-container" style="grid-template-columns: 1fr;">
+                        <!-- Modules will be inserted here -->
+                    </div>
+                </div>
 
-            <section class="specializations">
-                <h2 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem;">
-                    Spécialisations Avancées
-                </h2>
-                <p style="color: #ccc; margin-bottom: 2rem;">
-                    Modules complémentaires axés sur la paie et les assurances sociales suisses
-                </p>
-                <div class="spec-grid" id="spec-container">
-                    <!-- Specs will be inserted by JavaScript -->
-                </div>
-            </section>
-
-            <div class="stats">
-                <div class="stat">
-                    <div class="stat-number">50 CHF</div>
-                    <div class="stat-label">Par période (45 min)</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">80 CHF</div>
-                    <div class="stat-label">Coaching à l'heure</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">24h</div>
-                    <div class="stat-label">Réponse garantie</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">Satisfaction</div>
+                <!-- CART SECTION -->
+                <div>
+                    <div class="cart-summary">
+                        <h3>📦 Votre Panier</h3>
+                        <div class="cart-items" id="cart-items-display">
+                            <p style="color: var(--text-secondary); text-align: center; padding: 1rem;">
+                                Aucun module sélectionné
+                            </p>
+                        </div>
+                        <div class="cart-total">Total : <span id="cart-total">0 CHF</span></div>
+                        <button class="btn-checkout" id="btn-checkout" disabled onclick="startCheckout()">
+                            Passer la Commande
+                        </button>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-top: 1rem;">
+                            🔒 Paiement sécurisé
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ===== PAGE: CONTACT & RÉSERVATIONS ===== -->
+    <!-- ===== PAGE: CONTACT ===== -->
     <div id="page-contact" class="page">
         <div class="container">
-            <h2 class="section-title">Contact & Réservations</h2>
+            <h2 class="section-title">Contact</h2>
 
-            <div style="max-width: 800px; margin: 0 auto;">
-                <section class="contact-section">
-                    <h2>Formulaire de Contact</h2>
-                    <p>Remplissez le formulaire ci-dessous pour nous contacter. Nous vous répondons dans les 24 heures.</p>
-
-                    <form id="contact-form" style="text-align: left; margin-top: 2rem;">
-                        <div class="form-group">
-                            <label for="name">Nom complet *</label>
-                            <input type="text" id="name" name="name" required>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="about">
+                    <h2>Nous Contacter</h2>
+                    <form id="contact-form" style="text-align: left; margin-top: 1.5rem;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">Nom *</label>
+                            <input type="text" required style="width: 100%; padding: 0.8rem; background: rgba(218, 165, 32, 0.05); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-family: inherit;">
                         </div>
-
-                        <div class="form-group">
-                            <label for="email">Email *</label>
-                            <input type="email" id="email" name="email" required>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">Email *</label>
+                            <input type="email" required style="width: 100%; padding: 0.8rem; background: rgba(218, 165, 32, 0.05); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-family: inherit;">
                         </div>
-
-                        <div class="form-group">
-                            <label for="phone">Téléphone</label>
-                            <input type="tel" id="phone" name="phone">
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">Message *</label>
+                            <textarea required style="width: 100%; padding: 0.8rem; background: rgba(218, 165, 32, 0.05); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-family: inherit; resize: vertical; min-height: 100px;"></textarea>
                         </div>
-
-                        <div class="form-group">
-                            <label for="subject">Sujet *</label>
-                            <select id="subject" name="subject" required>
-                                <option value="">-- Sélectionnez un sujet --</option>
-                                <option value="information">Demande d'information</option>
-                                <option value="reservation">Réservation module</option>
-                                <option value="coaching">Coaching individuel</option>
-                                <option value="consultation">Consultation entreprise</option>
-                                <option value="support">Support technique</option>
-                                <option value="autre">Autre</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Message *</label>
-                            <textarea id="message" name="message" required placeholder="Décrivez votre demande..."></textarea>
-                        </div>
-
-                        <button type="submit" class="btn-submit">Envoyer</button>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem; text-align: center;">
-                            Nous vous répondrons par email dans les 24 heures.
-                        </p>
+                        <button type="submit" style="background: var(--primary); color: var(--bg-dark); padding: 0.85rem 2rem; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; width: 100%;">Envoyer</button>
                     </form>
-                </section>
-
-                <section class="contact-section" style="margin-top: 2rem;">
-                    <h2>Calendrier des Formations</h2>
-                    <p>Pour réserver une formation, consultez notre calendrier en ligne :</p>
-                    <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #bbb;">
-                        <strong>Créneaux disponibles :</strong>
-                    </p>
-                    <ul style="list-style: none; margin: 1rem 0; color: #ccc;">
-                        <li>✓ 08h30 – 11h30 (matin)</li>
-                        <li>✓ 13h00 – 14h30 (midi)</li>
-                        <li>✓ 16h30 – 18h00 (après-midi)</li>
-                        <li>✓ 21h00 – 00h00 (soirée)</li>
-                    </ul>
-                    <p style="margin-top: 1.5rem; font-size: 0.9rem;">
-                        Pour accéder au calendrier et réserver directement, utilisez le formulaire ci-dessus ou contactez-nous par email.
-                    </p>
-                </section>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- ===== PAGE: NEWSLETTER & INFOS ===== -->
+    <!-- ===== PAGE: NEWSLETTER ===== -->
     <div id="page-newsletter" class="page">
         <div class="container">
-            <h2 class="section-title">Newsletter & Informations Essentielles</h2>
+            <h2 class="section-title">Informations Essentielles</h2>
 
-            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.05rem;">
-                Découvrez les seuils et informations clés pour la comptabilité suisse 2025
-            </p>
-
-            <div class="info-grid">
-                <!-- AVS -->
-                <div class="info-card">
-                    <h3>🇨🇭 AVS – 1er Pilier (2025)</h3>
-                    <p><strong>Seuil de revenu minimal :</strong></p>
-                    <ul>
-                        <li><strong>3 455 CHF</strong> (salaire annuel pour débuter cotisation)</li>
-                        <li>Cotisation employeur/salarié : <strong>8.7%</strong></li>
-                        <li>Âge légal retraite : <strong>65 ans (H), 64 ans (F)</strong></li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Décompte trimestriel aux caisses régionales</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
+                <div class="about" style="padding: 1.5rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">🇨🇭 AVS 2025</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Seuil :</strong> 3'455 CHF/an</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Cotisation :</strong> 8.7%</p>
+                    <p style="font-size: 0.9rem;"><strong>Âge retraite :</strong> 65H, 64F</p>
                 </div>
 
-                <!-- LPP -->
-                <div class="info-card">
-                    <h3>💼 LPP – 2e Pilier (2025)</h3>
-                    <p><strong>Seuil d'obligatoriété :</strong></p>
-                    <ul>
-                        <li><strong>22 050 CHF</strong> salaire annuel minimum</li>
-                        <li>Cotisation moyenne : <strong>12-18%</strong> (variable par âge)</li>
-                        <li>Âge d'entrée : <strong>17 ans</strong></li>
-                        <li>Capital minimum : <strong>6 650 CHF</strong></li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Libre passage jusqu'à 5 ans après départ</p>
+                <div class="about" style="padding: 1.5rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">💼 LPP 2025</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Seuil :</strong> 22'050 CHF/an</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Cotisation :</strong> 12-18%</p>
+                    <p style="font-size: 0.9rem;"><strong>Capital min :</strong> 6'650 CHF</p>
                 </div>
 
-                <!-- TVA -->
-                <div class="info-card">
-                    <h3>📊 TVA – Taux et Seuils (2025)</h3>
-                    <p><strong>Seuil d'assujettissement :</strong></p>
-                    <ul>
-                        <li><strong>100 000 CHF</strong> CA annuel (obligation au-delà)</li>
-                        <li><strong>Taux normal :</strong> 8.1%</li>
-                        <li><strong>Taux réduit :</strong> 2.5% (certains aliments, médias)</li>
-                        <li><strong>Taux spécial :</strong> 3.7% (restaurants, hôtels)</li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Décompte ordinaire ou forfaitaire selon CA</p>
-                </div>
-
-                <!-- Assurance-chômage -->
-                <div class="info-card">
-                    <h3>💰 Assurance-Chômage (2025)</h3>
-                    <p><strong>Cotisation :</strong></p>
-                    <ul>
-                        <li><strong>2.2%</strong> du salaire (partagé employeur/salarié)</li>
-                        <li>Maximum assurable : <strong>172 500 CHF</strong> par an</li>
-                        <li>Allocation chômage : <strong>70-80%</strong> du revenu</li>
-                        <li>Durée max : <strong>24 mois</strong> en 2 ans</li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Déclaration obligatoire dès embauche</p>
-                </div>
-
-                <!-- AI/APG -->
-                <div class="info-card">
-                    <h3>⚕️ Assurance-Invalidité & Accidents (2025)</h3>
-                    <p><strong>Cotisations :</strong></p>
-                    <ul>
-                        <li><strong>AI :</strong> 0.7% du salaire</li>
-                        <li><strong>LAA (accidents) :</strong> Variable (0.3-1.5%)</li>
-                        <li><strong>Perte de gain :</strong> 0.3% (optionnel)</li>
-                        <li>Rente d'invalidité : <strong>max 70% salaire</strong></li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Couverts automatiquement en emploi</p>
-                </div>
-
-                <!-- 3e Pilier -->
-                <div class="info-card">
-                    <h3>🏦 3e Pilier Vieillesse (2025)</h3>
-                    <p><strong>Montants déductibles fiscalement :</strong></p>
-                    <ul>
-                        <li><strong>Salariés :</strong> 7 260 CHF max/an</li>
-                        <li><strong>Indépendants :</strong> 36 300 CHF max/an</li>
-                        <li>Compte ou assurance-vie (flexibilité)</li>
-                        <li>Retrait possible à 5 ans avant retraite</li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Complément facultatif des deux piliers</p>
-                </div>
-
-                <!-- Impôt à la source -->
-                <div class="info-card">
-                    <h3>📋 Impôt à la Source (2025)</h3>
-                    <p><strong>Seuils et tarifs :</strong></p>
-                    <ul>
-                        <li>Applicable dès <strong>1 CHF</strong> de salaire</li>
-                        <li>Retenue de <strong>20-10%</strong> selon canton</li>
-                        <li>Justification nécessaire à partir de <strong>120 CHF</strong>/mois</li>
-                        <li>Remboursement annuel possible</li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Déclaration auprès des impôts cantonaux</p>
-                </div>
-
-                <!-- Allocations familiales -->
-                <div class="info-card">
-                    <h3>👨‍👩‍👧‍👦 Allocations Familiales (2025)</h3>
-                    <p><strong>Montants mensuels :</strong></p>
-                    <ul>
-                        <li><strong>Enfant < 16 ans :</strong> 190 CHF min (variable par canton)</li>
-                        <li><strong>Jeune 16-25 ans en formation :</strong> 250-290 CHF</li>
-                        <li>Allocation de naissance : <strong>1 600 CHF</strong> (en général)</li>
-                        <li>Cumulable avec autres prestations</li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Demande auprès de la caisse CAF</p>
-                </div>
-
-                <!-- Indemnités journalières -->
-                <div class="info-card">
-                    <h3>🏥 Indemnités Journalières Maladie (2025)</h3>
-                    <p><strong>Couverture :</strong></p>
-                    <ul>
-                        <li><strong>Délai de carence :</strong> Généralement 3 jours</li>
-                        <li><strong>Durée couverture :</strong> 730 jours en 900</li>
-                        <li><strong>Taux :</strong> 80% du salaire moyen</li>
-                        <li>Accord collectif possible plus généreux</li>
-                    </ul>
-                    <p style="margin-top: 0.8rem;"><strong>Info :</strong> Vérifier couverture du contrat LAMal</p>
-                </div>
-            </div>
-
-            <section class="contact-section" style="margin-top: 3rem;">
-                <h2>Inscrivez-vous à notre Newsletter</h2>
-                <p>Recevez mensuellement nos mises à jour sur la fiscalité suisse, les nouveaux seuils AVS/LPP/TVA et les meilleures pratiques comptables.</p>
-                <form style="max-width: 500px; margin: 2rem auto;">
-                    <div class="form-group">
-                        <input type="email" placeholder="Votre email" required>
-                    </div>
-                    <button type="submit" class="btn-submit">M'inscrire à la Newsletter</button>
-                </form>
-            </section>
-        </div>
-    </div>
-
-    <!-- ===== PAGE: SUPPORTS ===== -->
-    <div id="page-supports" class="page">
-        <div class="container">
-            <h2 class="section-title">Supports & Ressources Premium</h2>
-
-            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.05rem;">
-                Accédez à nos vidéos de cours, PDF téléchargeables et ressources pédagogiques complètes
-            </p>
-
-            <div style="max-width: 900px; margin: 0 auto;">
-                <div class="subscription-box">
-                    <h2>Abonnement Supports</h2>
-                    <div class="subscription-price">
-                        19.90 CHF<br>
-                        <small>par mois</small>
-                    </div>
-                    <ul class="subscription-features">
-                        <li>Accès illimité à tous les supports (vidéos, PDF)</li>
-                        <li>30 jours de rétention (auto-renouvellement)</li>
-                        <li>Compatible smartphone, ordinateur, tablette</li>
-                        <li>Téléchargement des contenus pour lecture offline</li>
-                        <li>Mises à jour régulières du contenu</li>
-                        <li>Support email inclus</li>
-                    </ul>
-                    <button class="btn-subscribe" onclick="startCheckout('support')">Souscrire Maintenant</button>
-                </div>
-
-                <section class="contact-section" style="margin-top: 3rem;">
-                    <h2>Contenu Disponible</h2>
-                    <p>Votre abonnement donne accès à :</p>
-                    <ul style="list-style: none; margin: 1.5rem 0; color: #ccc;">
-                        <li>✓ <strong>17 modules vidéo</strong> complets (séquences de 30-45 min)</li>
-                        <li>✓ <strong>5 spécialisations</strong> en paie et assurances sociales</li>
-                        <li>✓ <strong>100+ PDF</strong> téléchargeables (guides, fiches mémo, exercices)</li>
-                        <li>✓ <strong>Formulaires officiels</strong> (TVA 310, certificats salaires)</li>
-                        <li>✓ <strong>Tableaux comparatifs</strong> AVS/LPP/TVA/Impôts</li>
-                        <li>✓ <strong>Études de cas</strong> réelles avec correction</li>
-                        <li>✓ <strong>Mise à jour annuelle</strong> des seuils et tarifs suisses</li>
-                    </ul>
-                </section>
-
-                <section class="contact-section">
-                    <h2>Questions fréquentes</h2>
-                    <p><strong>Q : Puis-je télécharger les contenus ?</strong></p>
-                    <p style="color: #ccc; margin-bottom: 1.5rem;">R : Oui, tous les PDF et ressources sont téléchargeables pour consultation offline.</p>
-
-                    <p><strong>Q : Combien de temps dure mon accès ?</strong></p>
-                    <p style="color: #ccc; margin-bottom: 1.5rem;">R : 30 jours par abonnement. L'abonnement se renouvelle automatiquement jusqu'à annulation.</p>
-
-                    <p><strong>Q : Comment annuler mon abonnement ?</strong></p>
-                    <p style="color: #ccc; margin-bottom: 1.5rem;">R : Vous pouvez l'annuler à tout moment. L'accès reste actif jusqu'à fin de la période payée.</p>
-
-                    <p><strong>Q : Y a-t-il une période d'essai gratuite ?</strong></p>
-                    <p style="color: #ccc;">R : Contactez-nous pour discuter d'une période d'essai personnalisée selon votre profil.</p>
-                </section>
-            </div>
-
-            <!-- PANIER AFFICHAGE -->
-            <div style="max-width: 900px; margin: 3rem auto 0;">
-                <div class="cart-summary">
-                    <h3>📦 Votre Panier</h3>
-                    <div class="cart-items" id="cart-items-display">
-                        <p style="color: var(--text-secondary); text-align: center; padding: 1rem;">
-                            Aucun module sélectionné
-                        </p>
-                    </div>
-                    <div class="cart-total">Total : <span id="cart-total">0 CHF</span></div>
-                    <button class="btn-checkout" id="btn-final-checkout" disabled onclick="startCheckout('panier')">
-                        Passer la Commande
-                    </button>
-                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-top: 1rem;">
-                        Sécurisé par Stripe • Paiement en 1 clic
-                    </p>
+                <div class="about" style="padding: 1.5rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">📊 TVA 2025</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Seuil :</strong> 100'000 CHF</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Normal :</strong> 8.1%</p>
+                    <p style="font-size: 0.9rem;"><strong>Réduit :</strong> 2.5% / 3.7%</p>
                 </div>
             </div>
         </div>
@@ -1301,262 +861,234 @@
     <!-- ===== FOOTER ===== -->
     <footer>
         <p>&copy; 2025 <span class="footer-brand">OZformation</span> • Comptabilité Suisse • Genève</p>
-        <p>Formation • Coaching • Consultation Administrative-Comptabilité-Salaire</p>
-        <p style="margin-top: 1rem; font-size: 0.85rem;">
-            <a href="#">Mentions légales</a> • 
-            <a href="#">Politique de confidentialité</a> •
-            <a href="#">Conditions générales</a>
-        </p>
-        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;">
-            Contact : <a href="mailto:contact@ozformation.com" style="color: var(--primary);">contact@ozformation.com</a> • 
-            <a href="tel:+41791234567" style="color: var(--primary);">+41 79 123 45 67</a>
+        <p>Formation Débutant & Confirmé • Coaching • Expertise</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+            Contact : <a href="mailto:contact@ozformation.com" style="color: var(--primary); text-decoration: none;">contact@ozformation.com</a>
         </p>
     </footer>
 
     <script>
-        // ===== DATA MODULES & SPECS =====
+        // ===== MODULES DATA WITH LEVELS =====
         const modules = [
             {
                 id: 1,
                 num: 1,
                 title: "Structure et Organisation Comptable",
-                periods: 6,
-                description: "Fondamentaux de la comptabilité suisse, organisation des dossiers et archivage légal.",
-                topics: [
-                    "Le bilan et les comptes du bilan",
-                    "Le Compte de Résultat et comptes de gestion",
-                    "Le plan comptable et sa structure",
-                    "Gestion et archivage des pièces comptables"
+                total_periods: 6,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Les Fondamentaux", topics: ["Le bilan et comptes du bilan", "Compte de Résultat et comptes de gestion"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Approfondissement", topics: ["Plan comptable et sa structure", "Gestion et archivage des pièces"] }
                 ]
             },
             {
                 id: 2,
                 num: 2,
-                title: "Journalisation d'Écritures et Cycle Comptable",
-                periods: 6,
-                description: "Maîtriser le cycle comptable complet, des écritures simples au journal de clôture.",
-                topics: [
-                    "Comptabilisation au Journal (simples & multiples)",
-                    "Le cycle comptable complet",
-                    "L'extourne et ses applications"
+                title: "Journalisation d'Écritures",
+                total_periods: 6,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Les Écritures Simples", topics: ["Comptabilisation au Journal", "Débit/Crédit – maîtriser les bases"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Cycle Comptable", topics: ["Écritures multiples", "Cycle complet et extourne"] }
                 ]
             },
             {
                 id: 3,
                 num: 3,
                 title: "Commerce de Marchandises",
-                periods: 4,
-                description: "Comptabilisation des achats, ventes et gestion de stock sans TVA.",
-                topics: [
-                    "Comptabiliser achats et ventes sans TVA",
-                    "Compte de résultat à 3 degrés",
-                    "Variation de stock et valorisation"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Achats/Ventes", topics: ["Comptabiliser achats et ventes"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Stock et Résultat", topics: ["Variation de stock", "Valorisation"] }
                 ]
             },
             {
                 id: 4,
                 num: 4,
-                title: "Taxe sur la Valeur Ajoutée (TVA)",
-                periods: 8,
-                description: "Système TVA suisse complet, taux, décomptes et déclarations officielles.",
-                topics: [
-                    "Système de TVA suisse - taux et régimes",
-                    "TVA sur ventes et achats",
-                    "Décompte TVA ordinaire et forfaitaire",
-                    "Écritures et méthodes de déclaration"
+                title: "TVA - Taxe sur Valeur Ajoutée",
+                total_periods: 8,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Principes et Taux", topics: ["Système TVA suisse", "TVA sur ventes/achats"] },
+                    { name: "B - Confirmé", periods: 4, price: 200, description: "Décomptes et Déclarations", topics: ["Décompte ordinaire/forfaitaire", "Formulaire 310"] }
                 ]
             },
             {
                 id: 5,
                 num: 5,
                 title: "Pertes sur Débiteur et Ducroire",
-                periods: 4,
-                description: "Gestion des provisions, pertes clients et provisions pour ducroire.",
-                topics: [
-                    "Intérêts moratoires et frais de poursuite",
-                    "Ducroire - provision pour pertes clients",
-                    "Écritures de corrections et ajustements"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Intérêts moratoires", "Concepts de base"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Cas Avancés", topics: ["Ducroire et provisions", "Écritures complexes"] }
                 ]
             },
             {
                 id: 6,
                 num: 6,
                 title: "Intérêts et Monnaies Étrangères",
-                periods: 4,
-                description: "Calcul d'intérêts et gestion des opérations en devises étrangères.",
-                topics: [
-                    "Calculs d'intérêts simples et composés",
-                    "Taux de change et opérations de change",
-                    "Différences de cours réalisées et non-réalisées"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Calculs Simples", topics: ["Calculs d'intérêts", "Concepts de base"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Opérations de Change", topics: ["Taux de change", "Différences de cours"] }
                 ]
             },
             {
                 id: 7,
                 num: 7,
                 title: "Décompte TVA",
-                periods: 4,
-                description: "Maîtriser les déclarations TVA formulaire 310 avec méthodologies actuelles.",
-                topics: [
-                    "Décompte TVA selon forfaitaire",
-                    "Décompte TVA selon méthode ordinaire",
-                    "Formulaire 310 - Procédures officielles"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Décompte Forfaitaire", topics: ["Système forfaitaire", "Calcul simple"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Méthode Ordinaire", topics: ["Décompte ordinaire", "Procédures officielles"] }
                 ]
             },
             {
                 id: 8,
                 num: 8,
                 title: "Variation de Stock",
-                periods: 4,
-                description: "Gestion du stock intermittent vs permanent et valorisation d'inventaires.",
-                topics: [
-                    "Méthode d'inventaire permanent",
-                    "Méthode d'inventaire intermittent",
-                    "Valorisation et variations de stock"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Inventaire Permanent", topics: ["Méthode permanente", "Concepts"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Inventaire Intermittent", topics: ["Méthode intermittente", "Valorisation"] }
                 ]
             },
             {
                 id: 9,
                 num: 9,
                 title: "Actifs Immobilisés & Amortissements",
-                periods: 8,
-                description: "Comptabilisation des immobilisations et calculs d'amortissements (linéaire, dégressif).",
-                topics: [
-                    "Fondements et calculs d'amortissement",
-                    "Amortissement linéaire et dégressif",
-                    "Amortissement partiel (année incomplète)",
-                    "Comptabilisation des cessions d'actifs"
+                total_periods: 8,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Fondamentaux", topics: ["Concepts d'amortissement", "Linéaire basique"] },
+                    { name: "B - Confirmé", periods: 4, price: 200, description: "Avancé", topics: ["Amortissement dégressif", "Cessions d'actifs"] }
                 ]
             },
             {
                 id: 10,
                 num: 10,
                 title: "Écritures Transitoires",
-                periods: 4,
-                description: "Ajustements et réajustements nécessaires à la clôture de l'exercice.",
-                topics: [
-                    "Nécessité des réajustements de clôture",
-                    "Écritures transitoires simples",
-                    "Écritures transitoires proportionnelles"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Simples", topics: ["Écritures transitoires basiques"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Proportionnelles", topics: ["Écritures proportionnelles", "Cas complexes"] }
                 ]
             },
             {
                 id: 11,
                 num: 11,
                 title: "Titres de Rendement",
-                periods: 8,
-                description: "Investissements en titres (actions, obligations) et gestion de portefeuille.",
-                topics: [
-                    "Les actions et dividendes",
-                    "Les obligations et coupons",
-                    "Achat et vente de titres",
-                    "Différences de cours réalisées/non-réalisées"
+                total_periods: 8,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Actions et Obligations", topics: ["Actions et dividendes", "Obligations basiques"] },
+                    { name: "B - Confirmé", periods: 4, price: 200, description: "Portefeuille", topics: ["Gestion de portefeuille", "Différences de cours"] }
                 ]
             },
             {
                 id: 12,
                 num: 12,
                 title: "Immeubles de Rendement",
-                periods: 4,
-                description: "Comptabilisation et gestion des propriétés immobilières génératrices de revenus.",
-                topics: [
-                    "Achat et vente d'immeubles",
-                    "Écritures comptables en gestion immobilière",
-                    "Revenu global et rendement du propriétaire"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Achats/Ventes", topics: ["Achat et vente d'immeubles"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Gestion", topics: ["Rendement global", "Gestion comptable"] }
                 ]
             },
             {
                 id: 13,
                 num: 13,
                 title: "Entreprise en Raison Individuelle",
-                periods: 4,
-                description: "Structure juridique et comptabilité de l'entreprise en raison individuelle.",
-                topics: [
-                    "Aspects légaux et de fondation",
-                    "Fortune commerciale vs comptes privés",
-                    "Clôture des comptes et écritures internes"
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Structure juridique", "Aspects légaux"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Comptabilité", topics: ["Comptes privés", "Clôture des comptes"] }
                 ]
             },
             {
                 id: 14,
                 num: 14,
-                title: "Société en Nom Collectif (SNC)",
-                periods: 4,
-                description: "Gestion comptable d'une SNC avec comptes privés et capital des associés.",
-                topics: [
-                    "Aspects légaux et de fondation d'une SNC",
-                    "Comptes privés et capital dans la SNC",
-                    "Clôture et répartition des résultats"
+                title: "SNC - Société en Nom Collectif",
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Structure SNC", "Aspects légaux"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Comptabilité", topics: ["Comptes privés", "Répartition"] }
                 ]
             },
             {
                 id: 15,
                 num: 15,
-                title: "Société à Responsabilité Limitée (SARL)",
-                periods: 8,
-                description: "Comptabilité d'une SARL avec réserves légales et répartition de résultats.",
-                topics: [
-                    "Aspects légaux et de fondation SARL",
-                    "Réserves légales et obligatoires",
-                    "Répartition et dividendes"
+                title: "SARL - Société à Responsabilité Limitée",
+                total_periods: 8,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Fondamentaux", topics: ["Structure SARL", "Aspects légaux"] },
+                    { name: "B - Confirmé", periods: 4, price: 200, description: "Avancé", topics: ["Réserves légales", "Dividendes"] }
                 ]
             },
             {
                 id: 16,
                 num: 16,
-                title: "Société Anonyme (SA)",
-                periods: 8,
-                description: "Comptabilité d'une SA avec réserves, dividendes et structure complexe.",
-                topics: [
-                    "Aspects légaux et de fondation SA",
-                    "Réserves légales et facultatives",
-                    "Dividendes et distribution de résultats"
+                title: "SA - Société Anonyme",
+                total_periods: 8,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Fondamentaux", topics: ["Structure SA", "Aspects légaux"] },
+                    { name: "B - Confirmé", periods: 4, price: 200, description: "Avancé", topics: ["Réserves", "Distribution"] }
                 ]
             },
             {
                 id: 17,
                 num: 17,
-                title: "IA-1 • IT & Intelligence Artificielle en Comptabilité",
-                periods: 2,
-                description: "Découverte de l'IA et principes de base pour comptables. Outils et automatisation.",
-                topics: [
-                    "Qu'est-ce que l'IA ? Concepts fondamentaux",
-                    "Applications de l'IA en comptabilité",
-                    "Outils IA pour l'automatisation des tâches",
-                    "Principes éthiques et limites de l'IA"
+                title: "IA-1 : IT & Intelligence Artificielle",
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Concepts", topics: ["Qu'est-ce que l'IA ?", "Applications basiques"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Avancé", topics: ["IA en comptabilité", "Limites et éthique"] }
                 ]
-            }
-        ];
-
-        const specializations = [
+            },
             {
                 id: "S1",
-                title: "S1 • Le 1er Pilier (AVS)",
-                periods: 4,
-                description: "Système de rentes de vieillesse, survivants et invalides. Prestations et financement AVS."
+                num: "S1",
+                title: "Spécialisation : 1er Pilier (AVS)",
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Principes", topics: ["Seuils AVS", "Cotisations basiques"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Prestations", topics: ["Rentes et prestations", "Démarches admin"] }
+                ]
             },
             {
                 id: "S2",
-                title: "S2 • Le 2e Pilier (LPP)",
-                periods: 4,
-                description: "Prévoyance professionnelle obligatoire. Démarches administratives LPP."
+                num: "S2",
+                title: "Spécialisation : 2e Pilier (LPP)",
+                total_periods: 4,
+                levels: [
+                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Système LPP", "Obligatoriété"] },
+                    { name: "B - Confirmé", periods: 2, price: 100, description: "Avancé", topics: ["Cotisations", "Libre passage"] }
+                ]
             },
             {
                 id: "S3",
-                title: "S3 • Assurance-Chômage & Accidents",
-                periods: 6,
-                description: "Assurance-chômage, accidents-travail, perte de gain. Prestations et financement."
+                num: "S3",
+                title: "Spécialisation : Assurance-Chômage",
+                total_periods: 6,
+                levels: [
+                    { name: "A - Débutant", periods: 3, price: 150, description: "Basique", topics: ["Cotisations AC", "Concepts"] },
+                    { name: "B - Confirmé", periods: 3, price: 150, description: "Avancé", topics: ["Allocations", "Accidents-travail"] }
+                ]
             },
             {
                 id: "S4",
-                title: "S4 • Autres Assurances Sociales",
-                periods: 2,
-                description: "3e pilier, LAMAL, indemnités journalières maladie et autres régimes."
+                num: "S4",
+                title: "Spécialisation : Autres Assurances",
+                total_periods: 2,
+                levels: [
+                    { name: "A - Débutant", periods: 1, price: 50, description: "3e Pilier & LAMAL", topics: ["3e Pilier", "LAMAL basique"] },
+                    { name: "B - Confirmé", periods: 1, price: 50, description: "Approfondissement", topics: ["Déductions fiscales", "Cas spéciaux"] }
+                ]
             },
             {
                 id: "S5",
-                title: "S5 • Fiches de Salaires",
-                periods: 8,
-                description: "Établissement et traitement des fiches de salaires, certificats annuels, cas spéciaux."
+                num: "S5",
+                title: "Spécialisation : Fiches de Salaires",
+                total_periods: 8,
+                levels: [
+                    { name: "A - Débutant", periods: 4, price: 200, description: "Création de Fiches", topics: ["Structure de fiche", "Calculs brut/net"] },
+                    { name: "B - Confirmé", periods: 4, price: 200, description: "Cas Spéciaux", topics: ["Cas particuliers", "Certificats annuels"] }
+                ]
             }
         ];
 
@@ -1573,22 +1105,20 @@
                 countEl.style.display = 'none';
             }
 
-            // Update cart items display
             const cartItemsDiv = document.getElementById('cart-items-display');
             if (cart.length === 0) {
                 cartItemsDiv.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 1rem;">Aucun module sélectionné</p>';
             } else {
                 let html = '';
                 cart.forEach((item, idx) => {
-                    const price = item.type === 'module' ? item.periods * 50 : item.periods * 50;
                     html += `
                         <div class="cart-item">
-                            <div>
-                                <div class="cart-item-name">${item.title}</div>
-                                <div style="color: var(--text-secondary); font-size: 0.85rem;">${item.periods} période(s)</div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.moduleTitle}</div>
+                                <div class="cart-item-level">Niveau ${item.level}</div>
                             </div>
                             <div>
-                                <div class="cart-item-price">${price} CHF</div>
+                                <div class="cart-item-price">${item.price} CHF</div>
                                 <button class="cart-item-remove" onclick="removeFromCart(${idx})">✕</button>
                             </div>
                         </div>
@@ -1597,31 +1127,15 @@
                 cartItemsDiv.innerHTML = html;
             }
 
-            // Update total
-            const total = cart.reduce((sum, item) => sum + (item.periods * 50), 0);
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
             document.getElementById('cart-total').textContent = total + ' CHF';
-
-            // Enable/disable checkout
-            const checkoutBtn = document.getElementById('btn-final-checkout');
-            checkoutBtn.disabled = cart.length === 0;
+            document.getElementById('btn-checkout').disabled = cart.length === 0;
         }
 
-        function addToCart(module) {
-            // Check if already in cart
-            const exists = cart.find(m => m.id === module.id && m.type === module.type);
-            if (!exists) {
-                cart.push(module);
-                localStorage.setItem('ozformation_cart', JSON.stringify(cart));
-                updateCartDisplay();
-                // Visual feedback
-                const btn = event.target;
-                btn.textContent = '✓ Ajouté';
-                btn.classList.add('added');
-                setTimeout(() => {
-                    btn.textContent = 'Réserver';
-                    btn.classList.remove('added');
-                }, 2000);
-            }
+        function addToCart(item) {
+            cart.push(item);
+            localStorage.setItem('ozformation_cart', JSON.stringify(cart));
+            updateCartDisplay();
         }
 
         function removeFromCart(idx) {
@@ -1630,42 +1144,20 @@
             updateCartDisplay();
         }
 
-        function startCheckout(type) {
-            if (cart.length === 0) {
-                alert('Votre panier est vide');
-                return;
-            }
-
-            const total = cart.reduce((sum, item) => sum + (item.periods * 50), 0);
-            const cartSummary = cart.map(m => `${m.title} (${m.periods}x50CHF)`).join('\n');
-
-            alert(
-                `RÉSUMÉ DE VOTRE COMMANDE:\n\n${cartSummary}\n\nTotal: ${total} CHF\n\n` +
-                `Redirection vers Stripe pour paiement sécurisé en préparation...\n\n` +
-                `🔐 Paiement sécurisé | Cryptage SSL 256-bit`
-            );
-
-            // Here you would integrate actual Stripe payment
-            // For now, clear cart to simulate success
-            setTimeout(() => {
-                alert('✓ Commande validée!\n\nVous recevrez un email de confirmation avec les détails de votre accès.');
-                cart = [];
-                localStorage.setItem('ozformation_cart', JSON.stringify(cart));
-                updateCartDisplay();
-                showPage('accueil');
-            }, 1000);
+        function startCheckout() {
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`Commande de ${cart.length} module(s) - Total: ${total} CHF\n\nRédirection vers paiement sécurisé...`);
+            cart = [];
+            localStorage.setItem('ozformation_cart', JSON.stringify(cart));
+            updateCartDisplay();
         }
 
         // ===== PAGE NAVIGATION =====
         function showPage(pageId) {
-            // Hide all pages
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            // Show selected page
             document.getElementById(`page-${pageId}`).classList.add('active');
-            // Update nav buttons
             document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
-            // Scroll to top
             window.scrollTo(0, 0);
         }
 
@@ -1675,53 +1167,44 @@
             let html = '';
 
             modules.forEach(mod => {
-                const price = mod.periods * 50;
                 html += `
-                    <div class="module-card" id="module-${mod.id}">
+                    <div class="module-card">
                         <div class="module-number">${mod.num}</div>
                         <div class="module-title">${mod.title}</div>
-                        <div class="module-duration">
-                            <span>📚 ${mod.periods} période(s)</span>
-                            <span>${mod.periods * 45} min</span>
-                        </div>
-                        <div class="module-price">${price} CHF</div>
-                        <div class="module-description">${mod.description}</div>
-                        <div class="module-topics">
-                            ${mod.topics.map(t => `<div class="topic-item">${t}</div>`).join('')}
-                        </div>
-                        <button class="btn-reserve" onclick="addToCart({id: ${mod.id}, type: 'module', title: '${mod.title}', periods: ${mod.periods}})">
-                            Réserver (${price} CHF)
-                        </button>
-                    </div>
+                        <div class="module-total">Total : ${mod.total_periods} périodes (${mod.total_periods * 50} CHF)</div>
+                        
+                        <div class="levels-container">
                 `;
-            });
 
-            container.innerHTML = html;
-
-            // Add click to expand
-            document.querySelectorAll('.module-card').forEach(card => {
-                card.addEventListener('click', function(e) {
-                    if (e.target.classList.contains('btn-reserve')) return;
-                    this.classList.toggle('expanded');
+                mod.levels.forEach((level, idx) => {
+                    const levelType = idx === 0 ? 'beginner' : 'advanced';
+                    const badge = idx === 0 ? 'Débutant' : 'Confirmé';
+                    const badgeClass = idx === 0 ? 'badge-beginner' : 'badge-advanced';
+                    
+                    html += `
+                        <div class="level-card level-${levelType}">
+                            <div class="level-header">
+                                <span class="level-badge ${badgeClass}">${badge}</span>
+                                <span class="level-title">${level.name}</span>
+                            </div>
+                            <div class="level-details">
+                                <p><strong>${level.periods} périodes</strong></p>
+                                <p style="font-size: 0.8rem; color: #999;">${level.periods * 45} min</p>
+                            </div>
+                            <div style="font-size: 0.85rem; color: #aaa; margin: 0.5rem 0;">${level.description}</div>
+                            <ul class="level-topics">
+                                ${level.topics.map(t => `<li>${t}</li>`).join('')}
+                            </ul>
+                            <div class="level-price">${level.price} CHF</div>
+                            <button class="btn-add-level" onclick="addToCart({moduleTitle: '${mod.title}', level: '${badge}', price: ${level.price}, periods: ${level.periods}})">
+                                Ajouter
+                            </button>
+                        </div>
+                    `;
                 });
-            });
-        }
 
-        function renderSpecializations() {
-            const container = document.getElementById('spec-container');
-            let html = '';
-
-            specializations.forEach(spec => {
-                const price = spec.periods * 50;
                 html += `
-                    <div class="spec-card">
-                        <div class="spec-title">${spec.title}</div>
-                        <div class="spec-hours">${spec.periods} période(s) • ${spec.periods * 45} min</div>
-                        <p style="color: #bbb; font-size: 0.9rem; margin: 0.8rem 0;">${spec.description}</p>
-                        <div class="spec-price">${price} CHF</div>
-                        <button class="btn-reserve" style="margin-top: 1rem;" onclick="addToCart({id: '${spec.id}', type: 'spec', title: '${spec.title}', periods: ${spec.periods}})">
-                            Ajouter au panier
-                        </button>
+                        </div>
                     </div>
                 `;
             });
@@ -1729,25 +1212,16 @@
             container.innerHTML = html;
         }
 
-        // ===== FORM HANDLING =====
+        // ===== INIT =====
         document.addEventListener('DOMContentLoaded', function() {
             renderModules();
-            renderSpecializations();
             updateCartDisplay();
 
-            // Contact form
-            const contactForm = document.getElementById('contact-form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    alert(
-                        'Merci pour votre message!\n\n' +
-                        'Nous vous répondrons par email dans les 24 heures.\n\n' +
-                        '📧 Email reçu et enregistré'
-                    );
-                    this.reset();
-                });
-            }
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Merci ! Nous vous répondrons dans les 24h.');
+                this.reset();
+            });
         });
     </script>
 </body>
