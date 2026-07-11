@@ -1,1228 +1,1015 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OZformation - Formation Comptabilité Suisse | Niveaux Débutant & Confirmé</title>
-    <meta name="description" content="OZformation - Expert en comptabilité suisse. Formation par niveaux (Débutant & Confirmé). 50 CHF/période.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --primary: #daa520;
-            --primary-dark: #8b7220;
-            --bg-dark: #0a0a0a;
-            --bg-light: #1a1a1a;
-            --text-main: #e5e5e5;
-            --text-secondary: #999;
-            --border: rgba(218, 165, 32, 0.3);
-            --accent: rgba(218, 165, 32, 0.1);
-            --beginner: #3498db;
-            --advanced: #e74c3c;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Images responsive universelles */
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        /* Aucun élément ne déborde */
-        * {
-            max-width: 100%;
-        }
-
-        /* ===== HEADER ===== */
-        header {
-            background: rgba(10, 10, 10, 0.95);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0.75rem 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: 2px;
-            cursor: pointer;
-        }
-
-        nav {
-            display: flex;
-            gap: 0.5rem;
-            list-style: none;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        @media (max-width: 600px) {
-            nav {
-                width: 100%;
-                gap: 0.4rem;
-                justify-content: flex-start;
-            }
-            nav button {
-                font-size: 0.78rem !important;
-                padding: 0.3rem 0.5rem;
-            }
-            .cart-icon {
-                font-size: 0.78rem;
-                padding: 0.3rem 0.6rem;
-            }
-        }
-
-        nav button {
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            padding-bottom: 0.25rem;
-            border-bottom: 2px solid transparent;
-            font-weight: 500;
-        }
-
-        nav button:hover {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-
-        nav button.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-
-        .cart-icon {
-            background: transparent;
-            border: 2px solid var(--primary);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            color: var(--primary);
-            font-weight: 600;
-            margin-left: 0;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .cart-count {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: #e74c3c;
-            color: white;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-
-        /* ===== PAGES ===== */
-        .page {
-            display: none;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            text-align: center;
-            color: var(--primary);
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
-        }
-
-        /* ===== MODULES PAGE LAYOUT ===== */
-        @media (min-width: 900px) {
-            .modules-page-layout {
-                grid-template-columns: 1fr 320px !important;
-            }
-        }
-
-        /* ===== HERO ===== */
-        .hero {
-            position: relative;
-            height: 500px;
-            background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.8));
-            background-size: cover;
-            background-position: center top;
-            background-attachment: scroll;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            margin-bottom: 3rem;
-            overflow: hidden;
-            width: 100%;
-            max-width: 100vw;
-        }
-
-        .hero-content {
-            padding: 1rem;
-            width: 100%;
-            max-width: 100%;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: var(--primary);
-            color: var(--bg-dark);
-            padding: 0.85rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: all 0.3s ease;
-            border: 2px solid var(--primary);
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            background: transparent;
-            color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.3);
-        }
-
-        /* ===== MODULES GRID ===== */
-        .modules-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .module-card {
-            background: linear-gradient(135deg, var(--accent), rgba(218, 165, 32, 0.05));
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .module-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(218, 165, 32, 0.2);
-        }
-
-        .module-number {
-            display: inline-flex;
-            width: 45px;
-            height: 45px;
-            background: var(--primary);
-            color: var(--bg-dark);
-            border-radius: 50%;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-
-        .module-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 0.8rem;
-        }
-
-        .module-total {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        /* ===== LEVEL STYLES ===== */
-        .levels-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .level-card {
-            background: rgba(0, 0, 0, 0.3);
-            border-left: 4px solid;
-            border-radius: 8px;
-            padding: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .level-card:hover {
-            background: rgba(0, 0, 0, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .level-beginner {
-            border-left-color: var(--beginner);
-        }
-
-        .level-advanced {
-            border-left-color: var(--advanced);
-        }
-
-        .level-header {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .level-badge {
-            display: inline-block;
-            padding: 0.3rem 0.7rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: white;
-        }
-
-        .badge-beginner {
-            background: var(--beginner);
-        }
-
-        .badge-advanced {
-            background: var(--advanced);
-        }
-
-        .level-title {
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
-
-        .level-details {
-            font-size: 0.85rem;
-            color: #bbb;
-            margin-bottom: 0.8rem;
-        }
-
-        .level-details p {
-            margin: 0.2rem 0;
-        }
-
-        .level-topics {
-            font-size: 0.8rem;
-            color: #aaa;
-            margin-top: 0.6rem;
-        }
-
-        .level-topics li {
-            margin: 0.3rem 0;
-            list-style: none;
-        }
-
-        .level-topics li::before {
-            content: '▸ ';
-            color: var(--primary);
-            font-weight: bold;
-            margin-right: 0.4rem;
-        }
-
-        .level-price {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-top: 0.8rem;
-            padding-top: 0.8rem;
-            border-top: 1px solid rgba(218, 165, 32, 0.2);
-        }
-
-        .btn-add-level {
-            background: var(--primary);
-            color: var(--bg-dark);
-            border: none;
-            padding: 0.6rem 1rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            margin-top: 0.8rem;
-            width: 100%;
-            transition: all 0.3s ease;
-        }
-
-        .btn-add-level:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-add-level.added {
-            background: #27ae60;
-        }
-
-        /* ===== CART ===== */
-        .cart-summary {
-            background: var(--accent);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            position: sticky;
-            top: 80px;
-            margin-bottom: 1.5rem;
-        }
-
-        @media (max-width: 900px) {
-            .cart-summary {
-                position: static;
-                order: -1;
-                margin-bottom: 1.5rem;
-            }
-        }
-
-        .cart-summary h3 {
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .cart-items {
-            max-height: 300px;
-            overflow-y: auto;
-            margin-bottom: 1rem;
-        }
-
-        .cart-item {
-            background: rgba(218, 165, 32, 0.05);
-            padding: 1rem;
-            border-radius: 6px;
-            margin-bottom: 0.8rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-
-        .cart-item-info {
-            flex: 1;
-        }
-
-        .cart-item-name {
-            color: var(--text-main);
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        .cart-item-level {
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            margin-top: 0.2rem;
-        }
-
-        .cart-item-price {
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .cart-item-remove {
-            background: transparent;
-            border: none;
-            color: #e74c3c;
-            cursor: pointer;
-            font-weight: 600;
-            margin-left: 1rem;
-        }
-
-        .cart-total {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 1rem 0;
-            text-align: right;
-        }
-
-        .btn-checkout {
-            background: var(--primary);
-            color: var(--bg-dark);
-            padding: 0.85rem 2rem;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-        }
-
-        .btn-checkout:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-checkout:disabled {
-            background: var(--text-secondary);
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
-
-        /* ===== ABOUT ===== */
-        .about {
-            background: var(--accent);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 3rem;
-            margin: 3rem 0;
-        }
-
-        .about h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-        }
-
-        .about p {
-            margin-bottom: 1rem;
-            color: #ccc;
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        .about ul {
-            margin-left: 2rem;
-            color: #ccc;
-        }
-
-        .about li {
-            margin-bottom: 0.8rem;
-        }
-
-        /* ===== STATS ===== */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .stat {
-            text-align: center;
-            padding: 1.5rem;
-            background: var(--accent);
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .stat:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            background: rgba(10, 10, 10, 0.95);
-            border-top: 1px solid var(--border);
-            padding: 2rem;
-            text-align: center;
-            color: var(--text-secondary);
-            margin-top: 4rem;
-        }
-
-        footer p {
-            margin: 0.5rem 0;
-        }
-
-        .footer-brand {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* ===== RESPONSIVE MOBILE ===== */
-
-        /* ---- Tablette 768px ---- */
-        @media (max-width: 768px) {
-            .hero { height: 280px; }
-            .hero-content h1 { font-size: 2rem; }
-            .hero-content p  { font-size: 1.1rem; }
-
-            .section-title { font-size: 1.6rem; margin-bottom: 1.5rem; }
-            .container { padding: 1.5rem 1rem; }
-
-            .modules-grid { grid-template-columns: 1fr; gap: 1.2rem; }
-            .levels-container { grid-template-columns: 1fr; gap: 0.8rem; }
-
-            .module-card { padding: 1.2rem; }
-
-            .about { padding: 1.2rem; margin: 1.2rem 0; }
-            .about h2 { font-size: 1.4rem; }
-
-            .stats { grid-template-columns: 1fr 1fr; gap: 1rem; }
-            .stat-number { font-size: 1.8rem; }
-
-            .cart-summary { position: static; margin-bottom: 1.5rem; }
-        }
-
-        /* ---- Mobile 480px ---- */
-        @media (max-width: 480px) {
-            .hero { height: 240px; }
-            .hero-content h1 { font-size: 1.6rem; letter-spacing: 1px; }
-            .hero-content p  { font-size: 0.95rem; margin-bottom: 1.2rem; }
-            .cta-button { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
-
-            .section-title { font-size: 1.35rem; }
-
-            .logo { font-size: 1.4rem; letter-spacing: 1px; }
-
-            .module-card { padding: 1rem; border-radius: 8px; }
-            .module-number { width: 38px; height: 38px; font-size: 0.95rem; }
-            .module-title { font-size: 1rem; }
-
-            .level-card { padding: 0.9rem; }
-            .level-badge { font-size: 0.7rem; padding: 0.2rem 0.5rem; }
-            .level-title { font-size: 0.85rem; }
-            .btn-add-level { padding: 0.6rem; font-size: 0.85rem; }
-
-            .stats { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-            .stat { padding: 1rem 0.5rem; }
-            .stat-number { font-size: 1.5rem; }
-            .stat-label { font-size: 0.75rem; }
-
-            .about { padding: 1rem; border-radius: 8px; }
-            .about h2 { font-size: 1.2rem; }
-
-            footer { padding: 1.2rem 1rem; font-size: 0.85rem; }
-        }
-
-        /* ---- Très petit mobile 360px ---- */
-        @media (max-width: 360px) {
-            .hero { height: 200px; }
-            .hero-content h1 { font-size: 1.3rem; }
-            .hero-content p  { font-size: 0.85rem; }
-            .section-title { font-size: 1.2rem; }
-            .container { padding: 1rem 0.75rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OZformation – Formation Comptabilité Suisse</title>
+<meta name="description" content="OZformation – Expert en comptabilité suisse. Formation Débutant et Confirmé. 50 CHF/période, 80 CHF coaching.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+img{max-width:100%;height:auto;display:block}
+body{font-family:'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#0a0a0a,#1a1a1a);color:#e5e5e5;line-height:1.6;overflow-x:hidden}
+:root{--g:#daa520;--gd:#8b7220;--bg:#0a0a0a;--b1:#1a1a1a;--t2:#999;--bdr:rgba(218,165,32,.3);--acc:rgba(218,165,32,.08);--blue:#3498db;--red:#e74c3c;--grn:#27ae60}
+
+/* HEADER */
+header{background:rgba(10,10,10,.97);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:999;backdrop-filter:blur(12px)}
+.hdr{max-width:1400px;margin:0 auto;padding:.7rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:1.55rem;font-weight:700;color:var(--g);letter-spacing:2px;cursor:pointer;flex-shrink:0}
+nav{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center}
+.nb{background:none;border:none;color:#e5e5e5;font-size:.83rem;cursor:pointer;padding:.38rem .65rem;border-radius:6px;border-bottom:2px solid transparent;font-weight:500;transition:all .2s;white-space:nowrap}
+.nb:hover,.nb.on{color:var(--g);border-bottom-color:var(--g)}
+.cart-pill{background:transparent;border:2px solid var(--g);padding:.38rem .85rem;border-radius:50px;color:var(--g);font-weight:600;cursor:pointer;position:relative;white-space:nowrap;font-size:.83rem}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700}
+
+/* PAGES */
+.page{display:none}
+.page.on{display:block;animation:fi .35s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.wrap{max-width:1400px;margin:0 auto;padding:2.5rem 1.2rem}
+
+/* TITRES */
+.st{font-size:2rem;font-weight:700;margin-bottom:2rem;text-align:center;color:var(--g);position:relative;padding-bottom:.8rem}
+.st::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:70px;height:3px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+
+/* HERO */
+.hero{height:460px;background:linear-gradient(rgba(10,10,10,.55),rgba(10,10,10,.8));background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:2.5rem;width:100%;overflow:hidden}
+.hero h1{font-size:3rem;font-weight:700;color:#fff;margin-bottom:.7rem}
+.hero p{font-size:1.3rem;color:var(--g);font-weight:500;margin-bottom:1.6rem}
+.cta{display:inline-block;background:var(--g);color:#0a0a0a;padding:.8rem 2.2rem;border-radius:50px;font-weight:600;font-size:.95rem;border:2px solid var(--g);cursor:pointer;transition:all .3s}
+.cta:hover{background:transparent;color:var(--g);transform:translateY(-2px);box-shadow:0 8px 24px rgba(218,165,32,.3)}
+
+/* CARDS */
+.card{background:var(--acc);border:1px solid var(--bdr);border-radius:12px;padding:1.8rem;margin:1.2rem 0;transition:border-color .3s}
+.card:hover{border-color:var(--g)}
+.card h2{font-size:1.7rem;color:var(--g);margin-bottom:1rem}
+.card p{color:#ccc;margin-bottom:.7rem;line-height:1.8}
+.card ul{margin-left:1.4rem;color:#ccc}
+.card li{margin-bottom:.5rem}
+.card strong{color:var(--g)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;margin:1.8rem 0}
+.stat{text-align:center;padding:1.1rem;background:var(--acc);border-radius:8px;border:1px solid var(--bdr);transition:all .3s}
+.stat:hover{transform:translateY(-3px);border-color:var(--g)}
+.sn{font-size:2rem;color:var(--g);font-weight:700}
+.sl{color:var(--t2);font-size:.82rem;margin-top:.35rem}
+
+/* MODULES LAYOUT */
+.mlayout{display:grid;grid-template-columns:1fr 300px;gap:1.8rem;align-items:start}
+.mgrid{display:flex;flex-direction:column;gap:1.3rem}
+.mc{background:var(--acc);border:1px solid var(--bdr);border-radius:12px;padding:1.4rem;transition:all .3s}
+.mc:hover{border-color:var(--g);box-shadow:0 10px 28px rgba(218,165,32,.13)}
+.mnum{display:inline-flex;width:38px;height:38px;background:var(--g);color:#0a0a0a;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;margin-bottom:.7rem}
+.mtitle{font-size:1.05rem;font-weight:600;color:var(--g);margin-bottom:.9rem}
+.lvls{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.lv{background:rgba(0,0,0,.3);border-left:4px solid;border-radius:8px;padding:.9rem}
+.lv.beg{border-left-color:var(--blue)}
+.lv.adv{border-left-color:var(--red)}
+.lb{display:inline-block;padding:.18rem .55rem;border-radius:50px;font-size:.7rem;font-weight:700;color:#fff;margin-bottom:.45rem}
+.lbg{background:var(--blue)}
+.lbr{background:var(--red)}
+.lsub{font-size:.76rem;color:var(--t2);margin:.25rem 0}
+.ltopics{font-size:.75rem;color:#aaa;margin:.4rem 0;list-style:none;padding-left:.5rem}
+.ltopics li::before{content:'▸ ';color:var(--g)}
+.lprice{font-size:.88rem;font-weight:700;color:var(--g);margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--bdr)}
+.badd{background:var(--g);color:#0a0a0a;border:none;padding:.5rem .8rem;border-radius:6px;font-weight:600;font-size:.78rem;cursor:pointer;width:100%;margin-top:.5rem;transition:all .2s}
+.badd:hover{background:var(--gd);transform:translateY(-1px)}
+.badd.done{background:var(--grn)}
+
+/* PANIER SIDEBAR */
+.cbox{background:var(--acc);border:1px solid var(--bdr);border-radius:12px;padding:1.3rem;position:sticky;top:85px}
+.cbox h3{color:var(--g);margin-bottom:.9rem;font-size:1rem}
+.cmini{max-height:240px;overflow-y:auto;margin-bottom:.9rem}
+.cmi{background:rgba(218,165,32,.05);padding:.7rem;border-radius:6px;margin-bottom:.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+.cmin{font-weight:500;color:#e5e5e5}
+.cmis{color:var(--t2);font-size:.72rem;margin-top:.1rem}
+.cmip{color:var(--g);font-weight:700;white-space:nowrap;margin-left:.4rem}
+.cmirm{background:transparent;border:none;color:var(--red);cursor:pointer;font-size:.95rem;padding:0 .25rem}
+.ctot{font-size:1rem;font-weight:700;color:var(--g);text-align:right;margin:.7rem 0}
+.bco{background:var(--g);color:#0a0a0a;border:none;padding:.75rem;border-radius:6px;font-weight:600;cursor:pointer;width:100%;font-size:.88rem;transition:all .2s}
+.bco:hover{background:var(--gd)}
+.bco:disabled{background:var(--t2);cursor:not-allowed;opacity:.6}
+
+/* PAGE PANIER COMPLET */
+.ptable{width:100%;background:var(--acc);border:1px solid var(--bdr);border-radius:12px;overflow:hidden}
+.ptr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:.9rem;padding:1rem 1.3rem;border-bottom:1px solid var(--bdr);align-items:center;transition:background .2s}
+.ptr:last-child{border-bottom:none}
+.ptr:not(.phdr):hover{background:rgba(218,165,32,.05)}
+.phdr{background:rgba(218,165,32,.13);font-size:.76rem;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.04em}
+.ptitle{font-weight:600;color:#e5e5e5;font-size:.88rem}
+.psub{font-size:.72rem;color:var(--t2);margin-top:.2rem}
+.punit{font-weight:600;color:#e5e5e5;font-size:.88rem}
+.pttl{font-weight:700;color:var(--g);font-size:.9rem}
+.qc{display:flex;align-items:center;gap:.35rem}
+.qb{background:rgba(218,165,32,.14);border:1px solid var(--bdr);color:var(--g);width:28px;height:28px;border-radius:5px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.qb:hover{background:var(--g);color:#0a0a0a}
+.qv{font-size:.95rem;font-weight:700;min-width:22px;text-align:center}
+.brmf{background:transparent;border:1px solid var(--red);color:var(--red);padding:.3rem .65rem;border-radius:5px;font-size:.75rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s}
+.brmf:hover{background:var(--red);color:#fff}
+.cempty{text-align:center;padding:4rem 2rem;color:var(--t2)}
+.cempicon{font-size:3.5rem;opacity:.3;margin-bottom:1rem}
+.tbox{max-width:450px;margin:1.8rem auto 0;background:rgba(218,165,32,.06);border:2px solid var(--g);border-radius:12px;padding:1.6rem}
+.tr{display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--bdr);font-size:.9rem}
+.tr:last-of-type{border-bottom:none}
+.trfin{font-size:1.15rem;color:var(--g);padding-top:.9rem}
+.trfin strong{font-size:1.35rem;color:var(--g)}
+.cacts{display:flex;flex-direction:column;gap:.65rem;margin-top:1.2rem}
+.border{background:var(--g);color:#0a0a0a;border:none;padding:.95rem;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;width:100%;transition:all .3s}
+.border:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 8px 24px rgba(218,165,32,.3)}
+.bclr{background:transparent;border:1px solid #555;color:#888;padding:.62rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;width:100%;transition:all .2s}
+.bclr:hover{border-color:var(--red);color:var(--red)}
+
+/* CALENDRIER */
+.calw{max-width:820px;margin:0 auto}
+.calnav{display:flex;justify-content:space-between;align-items:center;background:var(--acc);border:1px solid var(--bdr);border-radius:10px;padding:.9rem 1.3rem;margin-bottom:1.1rem}
+.calnav h3{font-size:1.1rem;color:var(--g);font-weight:700;text-transform:capitalize}
+.cnb{background:rgba(218,165,32,.14);border:1px solid var(--bdr);color:var(--g);width:34px;height:34px;border-radius:7px;font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cnb:hover{background:var(--g);color:#0a0a0a}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:1.3rem}
+.cdh{text-align:center;font-size:.7rem;font-weight:700;color:var(--g);padding:.4rem 0;text-transform:uppercase}
+.cd{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;font-size:.84rem;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .2s;position:relative}
+.cd.empty{cursor:default}
+.cd.past{color:#383838;cursor:not-allowed}
+.cd.av{background:rgba(218,165,32,.07);border-color:var(--bdr);color:#e5e5e5}
+.cd.av:hover{background:rgba(218,165,32,.2);border-color:var(--g);color:var(--g);transform:scale(1.06)}
+.cd.sel{background:var(--g);color:#0a0a0a;font-weight:700;border-color:var(--g)}
+.cd.tod{border:2px solid var(--g)}
+.dot{width:4px;height:4px;background:var(--grn);border-radius:50%;position:absolute;bottom:3px}
+.slsec{background:var(--acc);border:1px solid var(--bdr);border-radius:12px;padding:1.3rem;margin-bottom:1.3rem;display:none}
+.slsec.vis{display:block}
+.slsec h4{color:var(--g);font-size:.95rem;margin-bottom:.9rem}
+.sltr{margin-bottom:.9rem}
+.sltrt{font-size:.73rem;color:var(--t2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.45rem}
+.slrow{display:flex;flex-wrap:wrap;gap:.38rem}
+.slb{padding:.44rem .85rem;border-radius:7px;border:1px solid var(--bdr);background:rgba(0,0,0,.3);color:#e5e5e5;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s}
+.slb:hover{background:rgba(218,165,32,.18);border-color:var(--g);color:var(--g)}
+.slb.slsel{background:var(--g);color:#0a0a0a;border-color:var(--g)}
+.slb.taken{background:rgba(231,76,60,.07);border-color:rgba(231,76,60,.22);color:#555;cursor:not-allowed;text-decoration:line-through}
+.bkf{background:var(--acc);border:2px solid var(--g);border-radius:12px;padding:1.6rem;display:none}
+.bkf.vis{display:block}
+.bkf h4{color:var(--g);font-size:1.05rem;margin-bottom:.45rem}
+.bkrc{background:rgba(218,165,32,.07);border-radius:8px;padding:.85rem;margin:.9rem 0 1.3rem;font-size:.87rem;color:#ccc;line-height:1.8}
+.bkrc strong{color:var(--g)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+.frow.full{grid-template-columns:1fr}
+.ff{display:flex;flex-direction:column;gap:.32rem}
+.ff label{font-size:.78rem;color:var(--g);font-weight:600}
+.ff input,.ff select,.ff textarea{padding:.68rem;background:rgba(218,165,32,.05);border:1px solid var(--bdr);border-radius:6px;color:#e5e5e5;font-family:inherit;font-size:.87rem;transition:border-color .2s;width:100%}
+.ff input:focus,.ff select:focus,.ff textarea:focus{outline:none;border-color:var(--g)}
+.ff textarea{resize:vertical;min-height:80px}
+.ff select option{background:#1a1a1a}
+.bconf{background:var(--g);color:#0a0a0a;border:none;padding:.9rem;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;width:100%;margin-top:.85rem;transition:all .3s}
+.bconf:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 8px 24px rgba(218,165,32,.3)}
+.bkok{text-align:center;padding:2.5rem 1.5rem;display:none}
+.bkok.vis{display:block}
+.bkokicon{font-size:3.2rem;margin-bottom:.8rem}
+.bkokt{font-size:1.3rem;color:var(--grn);font-weight:700;margin-bottom:.8rem}
+.bkokdet{background:rgba(39,174,96,.08);border:1px solid rgba(39,174,96,.22);border-radius:10px;padding:1.1rem;margin:1rem auto;max-width:420px;text-align:left;font-size:.87rem;line-height:1.9;color:#ccc}
+.bkokdet strong{color:var(--grn)}
+.bnewbk{background:transparent;border:2px solid var(--g);color:var(--g);padding:.7rem 1.7rem;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;margin-top:1.1rem;transition:all .2s}
+.bnewbk:hover{background:var(--g);color:#0a0a0a}
+
+/* NEWSLETTER */
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;margin:1.8rem 0}
+.icard{background:var(--acc);border:1px solid var(--bdr);border-radius:12px;padding:1.4rem;transition:all .3s}
+.icard:hover{border-color:var(--g);transform:translateY(-2px)}
+.icard h3{color:var(--g);margin-bottom:.8rem;font-size:1rem}
+.icard ul{list-style:none;padding:0}
+.icard li{color:#ccc;font-size:.84rem;line-height:1.7;margin-bottom:.2rem}
+.icard li::before{content:'✓ ';color:var(--g);font-weight:700}
+
+/* CONTACT */
+.cfwrap{max-width:560px;margin:0 auto}
+.cff{margin-bottom:1.2rem}
+.cff label{display:block;margin-bottom:.38rem;color:var(--g);font-weight:600;font-size:.84rem}
+.cff input,.cff select,.cff textarea{width:100%;padding:.72rem;background:rgba(218,165,32,.05);border:1px solid var(--bdr);border-radius:6px;color:#e5e5e5;font-family:inherit;font-size:.88rem;transition:border-color .2s}
+.cff input:focus,.cff select:focus,.cff textarea:focus{outline:none;border-color:var(--g)}
+.cff textarea{resize:vertical;min-height:95px}
+.cff select option{background:#1a1a1a}
+.bsend{background:var(--g);color:#0a0a0a;border:none;padding:.82rem 2rem;border-radius:50px;font-weight:600;font-size:.92rem;cursor:pointer;width:100%;margin-top:.5rem;transition:all .3s}
+.bsend:hover{background:var(--gd);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:rgba(10,10,10,.95);border-top:1px solid var(--bdr);padding:1.6rem;text-align:center;color:var(--t2);margin-top:4rem}
+footer p{margin:.4rem 0;font-size:.84rem}
+footer a{color:var(--g);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .mlayout{grid-template-columns:1fr}
+  .cbox{position:static;order:-1}
+}
+@media(max-width:768px){
+  .hero{height:270px}
+  .hero h1{font-size:1.85rem}
+  .hero p{font-size:1rem}
+  .st{font-size:1.55rem}
+  .lvls{grid-template-columns:1fr}
+  .ptr{grid-template-columns:1fr;gap:.4rem;padding:.85rem .9rem}
+  .phdr{display:none}
+  .ptr>[data-lbl]::before{content:attr(data-lbl)' : ';color:var(--g);font-weight:700;font-size:.72rem;display:block}
+  .frow{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .hero{height:210px}
+  .hero h1{font-size:1.45rem}
+  .logo{font-size:1.25rem}
+  .nb{font-size:.72rem;padding:.3rem .45rem}
+  .st{font-size:1.25rem}
+  .cd{font-size:.72rem}
+}
+</style>
 </head>
 <body>
-    <!-- ===== HEADER ===== -->
-    <header>
-        <div class="header-content">
-            <div class="logo" onclick="showPage('accueil')">OZformation</div>
-            <nav>
-                <button class="nav-btn active" data-page="accueil" onclick="showPage('accueil')">Accueil</button>
-                <button class="nav-btn" data-page="modules" onclick="showPage('modules')">Modules</button>
-                <button class="nav-btn" data-page="contact" onclick="showPage('contact')">Contact</button>
-                <button class="nav-btn" data-page="newsletter" onclick="showPage('newsletter')">Infos</button>
-                <button class="cart-icon" onclick="showPage('modules')">
-                    🛒 Panier
-                    <span class="cart-count" id="cart-count" style="display: none;">0</span>
-                </button>
-            </nav>
+
+<!-- HEADER -->
+<header>
+<div class="hdr">
+  <div class="logo" onclick="go('accueil')">OZformation</div>
+  <nav>
+    <button class="nb on" data-p="accueil"     onclick="go('accueil')">Accueil</button>
+    <button class="nb"    data-p="modules"     onclick="go('modules')">Modules</button>
+    <button class="nb"    data-p="contact"     onclick="go('contact')">Contact</button>
+    <button class="nb"    data-p="newsletter"  onclick="go('newsletter')">Infos</button>
+    <button class="nb"    data-p="calendrier"  onclick="go('calendrier')">📅 Calendrier</button>
+    <button class="nb"    data-p="panier"      onclick="go('panier')">🛒 Panier</button>
+    <button class="cart-pill" onclick="go('panier')">
+      🛒&nbsp;<span id="cbadge" class="badge" style="display:none">0</span>
+    </button>
+  </nav>
+</div>
+</header>
+
+<!-- ACCUEIL -->
+<div id="page-accueil" class="page on">
+<div class="hero">
+  <div>
+    <h1>OZformation</h1>
+    <p>La comptabilité suisse, de la théorie à la pratique.</p>
+    <button class="cta" onclick="go('modules')">Découvrir les Modules</button>
+  </div>
+</div>
+<div class="wrap">
+
+  <!-- ACCROCHE -->
+  <div class="card" style="text-align:center;border:2px solid var(--g)">
+    <h2 style="font-size:1.5rem">Comprendre. Pratiquer. Réussir.</h2>
+    <p style="font-size:1.05rem;margin-top:.8rem">OZformation propose des formations en comptabilité suisse pensées pour être <strong>simples, concrètes et directement applicables</strong> dans le monde professionnel.</p>
+    <p style="margin-top:.8rem">Que vous soyez étudiant, en reconversion, salarié, indépendant ou entrepreneur — progressez à votre rythme avec une approche <strong>claire, structurée et orientée pratique.</strong></p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
+      <button class="cta" onclick="go('modules')">Voir les modules</button>
+      <button class="cta" style="background:transparent;color:var(--g)" onclick="go('calendrier')">📅 Réserver un créneau</button>
+    </div>
+  </div>
+
+  <!-- FORMAT FLEXIBLE -->
+  <div class="card" style="margin-top:1.5rem">
+    <h2>💼 Une Formation Flexible et Moderne</h2>
+    <p>Apprenez selon votre rythme et vos contraintes :</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.2rem">
+      <div style="background:rgba(218,165,32,.08);border:1px solid var(--bdr);border-radius:10px;padding:1.2rem;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">🏫</div>
+        <strong style="color:var(--g)">Présentiel</strong>
+        <p style="font-size:.85rem;margin-top:.4rem;color:#ccc">Accompagnement direct et interactif</p>
+      </div>
+      <div style="background:rgba(218,165,32,.08);border:1px solid var(--bdr);border-radius:10px;padding:1.2rem;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">💻</div>
+        <strong style="color:var(--g)">En Ligne</strong>
+        <p style="font-size:.85rem;margin-top:.4rem;color:#ccc">Flexibilité et autonomie totale</p>
+      </div>
+      <div style="background:rgba(218,165,32,.08);border:1px solid var(--bdr);border-radius:10px;padding:1.2rem;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">🔀</div>
+        <strong style="color:var(--g)">Hybride</strong>
+        <p style="font-size:.85rem;margin-top:.4rem;color:#ccc">Combinez efficacité et confort</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POURQUOI OZFORMATION -->
+  <div class="card">
+    <h2>🎯 Pourquoi Choisir OZformation ?</h2>
+    <p>Une approche <strong>simple, humaine et efficace</strong> — nous rendons la comptabilité suisse accessible grâce à une méthode progressive basée sur la compréhension et la pratique.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:1.2rem">
+      <div style="display:flex;gap:.7rem;align-items:flex-start"><span style="color:var(--g);font-size:1.2rem;flex-shrink:0">✔</span><span style="color:#ccc;font-size:.92rem">Explications simples et structurées</span></div>
+      <div style="display:flex;gap:.7rem;align-items:flex-start"><span style="color:var(--g);font-size:1.2rem;flex-shrink:0">✔</span><span style="color:#ccc;font-size:.92rem">Exercices pratiques corrigés</span></div>
+      <div style="display:flex;gap:.7rem;align-items:flex-start"><span style="color:var(--g);font-size:1.2rem;flex-shrink:0">✔</span><span style="color:#ccc;font-size:.92rem">Cas concrets issus du terrain</span></div>
+      <div style="display:flex;gap:.7rem;align-items:flex-start"><span style="color:var(--g);font-size:1.2rem;flex-shrink:0">✔</span><span style="color:#ccc;font-size:.92rem">Accompagnement personnalisé</span></div>
+      <div style="display:flex;gap:.7rem;align-items:flex-start"><span style="color:var(--g);font-size:1.2rem;flex-shrink:0">✔</span><span style="color:#ccc;font-size:.92rem">Groupes réduits (max 4 personnes)</span></div>
+      <div style="display:flex;gap:.7rem;align-items:flex-start"><span style="color:var(--g);font-size:1.2rem;flex-shrink:0">✔</span><span style="color:#ccc;font-size:.92rem">Supports pédagogiques en continu</span></div>
+    </div>
+  </div>
+
+  <!-- NIVEAUX -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:1.3rem">
+    <div class="card" style="border-left:4px solid var(--blue)">
+      <h2 style="font-size:1.3rem">📘 Niveau Débutant</h2>
+      <p style="font-size:.88rem;margin-bottom:.9rem">Apprenez les bases essentielles de la comptabilité suisse :</p>
+      <ul style="list-style:none;padding:0">
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Plan comptable suisse</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Écritures comptables de base</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Débiteurs et créanciers</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ TVA suisse</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Salaires</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0">▸ Premiers bouclements</li>
+      </ul>
+      <button class="cta" style="margin-top:1.1rem;width:100%;font-size:.88rem" onclick="go('modules')">Voir les modules Débutant</button>
+    </div>
+    <div class="card" style="border-left:4px solid var(--red)">
+      <h2 style="font-size:1.3rem">📗 Niveau Confirmé</h2>
+      <p style="font-size:.88rem;margin-bottom:.9rem">Développez une véritable autonomie en comptabilité suisse :</p>
+      <ul style="list-style:none;padding:0">
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Opérations comptables avancées</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Mécanismes comptables en entreprise</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Lecture des états financiers</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0;border-bottom:1px solid var(--bdr)">▸ Écritures spécifiques avancées</li>
+        <li style="color:#ccc;font-size:.85rem;padding:.3rem 0">▸ Mise en pratique sur cas concrets</li>
+      </ul>
+      <button class="cta" style="margin-top:1.1rem;width:100%;font-size:.88rem" onclick="go('modules')">Voir les modules Confirmé</button>
+    </div>
+  </div>
+
+  <!-- FORMULES TARIFAIRES -->
+  <div class="card" style="margin-top:1.3rem">
+    <h2>💳 Nos Formules</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:1.2rem">
+      <div style="background:rgba(218,165,32,.08);border:1px solid var(--bdr);border-radius:10px;padding:1.4rem;text-align:center">
+        <div style="font-size:1.6rem;margin-bottom:.5rem">👥</div>
+        <strong style="color:var(--g);font-size:1.05rem">Cours en Groupe</strong>
+        <div style="font-size:1.8rem;font-weight:700;color:var(--g);margin:.6rem 0">50 CHF</div>
+        <div style="font-size:.8rem;color:var(--t2);margin-bottom:.8rem">par personne · 45 minutes<br>Max 4 participants</div>
+        <button class="cta" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="go('calendrier')">Réserver</button>
+      </div>
+      <div style="background:rgba(218,165,32,.08);border:1px solid var(--bdr);border-radius:10px;padding:1.4rem;text-align:center">
+        <div style="font-size:1.6rem;margin-bottom:.5rem">👤</div>
+        <strong style="color:var(--g);font-size:1.05rem">Coaching Privé</strong>
+        <div style="font-size:1.8rem;font-weight:700;color:var(--g);margin:.6rem 0">80 CHF</div>
+        <div style="font-size:.8rem;color:var(--t2);margin-bottom:.8rem">par heure<br>100% personnalisé</div>
+        <button class="cta" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="go('calendrier')">Réserver</button>
+      </div>
+      <div style="background:rgba(218,165,32,.08);border:1px solid var(--bdr);border-radius:10px;padding:1.4rem;text-align:center">
+        <div style="font-size:1.6rem;margin-bottom:.5rem">📚</div>
+        <strong style="color:var(--g);font-size:1.05rem">Bibliothèque</strong>
+        <div style="font-size:1.3rem;font-weight:700;color:var(--g);margin:.6rem 0">49 CHF/mois</div>
+        <div style="font-size:.8rem;color:var(--t2);margin-bottom:.3rem">ou <strong style="color:var(--g)">99 CHF/an</strong></div>
+        <div style="font-size:.8rem;color:var(--t2);margin-bottom:.8rem">Cours, exercices, fiches, modèles</div>
+        <button class="cta" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="go('newsletter')">En savoir plus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="sn">17</div><div class="sl">Modules fondamentaux</div></div>
+    <div class="stat"><div class="sn">5</div><div class="sl">Spécialisations</div></div>
+    <div class="stat"><div class="sn">13 ans</div><div class="sl">Expérience terrain</div></div>
+    <div class="stat"><div class="sn">Max 4</div><div class="sl">Participants par groupe</div></div>
+  </div>
+
+  <!-- ENGAGEMENT FINAL CTA -->
+  <div class="card" style="text-align:center;margin-top:1.3rem;border:2px solid var(--g)">
+    <h2>Prêt à Commencer ?</h2>
+    <p style="margin:.8rem 0 1.4rem">Chez OZformation, nous croyons qu'apprendre la comptabilité doit être <strong>simple, clair et accessible.</strong><br>Comprendre aujourd'hui. Réussir demain.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="cta" onclick="go('modules')">📚 Explorer les Modules</button>
+      <button class="cta" style="background:transparent;color:var(--g)" onclick="go('calendrier')">📅 Réserver maintenant</button>
+      <button class="cta" style="background:transparent;color:var(--g)" onclick="go('contact')">✉️ Nous Contacter</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- MODULES -->
+<div id="page-modules" class="page">
+<div class="wrap">
+  <h2 class="st">Programme de Formation</h2>
+  <p style="text-align:center;color:var(--t2);margin-bottom:1.8rem">Chaque module : <span style="color:var(--blue)">■ Débutant</span> (fondamentaux) + <span style="color:var(--red)">■ Confirmé</span> (approfondissement)</p>
+  <div class="mlayout">
+    <div class="mgrid" id="mgrid"></div>
+    <div>
+      <div class="cbox">
+        <h3>📦 Panier</h3>
+        <div class="cmini" id="cmini"></div>
+        <div class="ctot">Total : <span id="ctotval">0 CHF</span></div>
+        <button class="bco" id="bco" disabled onclick="go('panier')">Voir le panier</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+<div class="wrap">
+  <h2 class="st">Contact &amp; Réservations</h2>
+  <div class="cfwrap">
+    <div class="card">
+      <h2>Formulaire de Contact</h2>
+      <p>Réponse garantie sous 24h.</p>
+      <form id="cform" style="margin-top:1.3rem">
+        <div class="cff"><label>Nom complet *</label><input type="text" name="name" required></div>
+        <div class="cff"><label>Email *</label><input type="email" name="email" required></div>
+        <div class="cff"><label>Téléphone</label><input type="tel" name="tel"></div>
+        <div class="cff">
+          <label>Sujet *</label>
+          <select name="subject" required>
+            <option value="">-- Sélectionnez --</option>
+            <option>Demande d'information</option>
+            <option>Réservation module</option>
+            <option>Coaching individuel</option>
+            <option>Consultation entreprise</option>
+            <option>Autre</option>
+          </select>
         </div>
-    </header>
+        <div class="cff"><label>Message *</label><textarea name="message" required placeholder="Votre message..."></textarea></div>
+        <button type="submit" class="bsend">Envoyer</button>
+        <p style="color:var(--t2);font-size:.8rem;text-align:center;margin-top:.8rem">Nous vous répondrons par email dans les 24h.</p>
+      </form>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2>Créneaux Disponibles</h2>
+      <ul>
+        <li>🌅 <strong>08h30 – 11h30</strong> (matin)</li>
+        <li>☀️ <strong>13h00 – 14h30</strong> (midi)</li>
+        <li>🌆 <strong>16h30 – 18h00</strong> (après-midi)</li>
+        <li>🌙 <strong>21h00 – 00h00</strong> (soirée)</li>
+      </ul>
+      <p style="margin-top:1rem">Réservez directement via l'onglet <button onclick="go('calendrier')" style="background:none;border:none;color:var(--g);cursor:pointer;font-weight:600;text-decoration:underline">📅 Calendrier</button></p>
+    </div>
+  </div>
+</div>
+</div>
 
-    <!-- ===== PAGE: ACCUEIL ===== -->
-    <div id="page-accueil" class="page active">
-        <section class="hero">
-            <div class="hero-content">
-                <h1>OZformation</h1>
-                <p>Comptabilité Suisse • Débutant & Confirmé</p>
-                <button class="cta-button" onclick="showPage('modules')">Découvrir les Modules</button>
-            </div>
-        </section>
+<!-- NEWSLETTER -->
+<div id="page-newsletter" class="page">
+<div class="wrap">
+  <h2 class="st">Informations Essentielles 2025</h2>
+  <div class="igrid">
+    <div class="icard"><h3>🇨🇭 AVS – 1er Pilier</h3><ul><li>Seuil : 3'455 CHF/an</li><li>Cotisation : 8.7%</li><li>Retraite : 65H / 64F</li><li>Décompte trimestriel</li></ul></div>
+    <div class="icard"><h3>💼 LPP – 2e Pilier</h3><ul><li>Seuil : 22'050 CHF/an</li><li>Cotisation : 12-18%</li><li>Âge entrée : 17 ans</li><li>Capital min : 6'650 CHF</li></ul></div>
+    <div class="icard"><h3>📊 TVA 2025</h3><ul><li>Seuil : 100'000 CHF CA</li><li>Taux normal : 8.1%</li><li>Taux réduit : 2.5%</li><li>Restauration : 3.7%</li></ul></div>
+    <div class="icard"><h3>💰 Assurance-Chômage</h3><ul><li>Cotisation : 2.2%</li><li>Max assurable : 172'500 CHF</li><li>Allocation : 70-80%</li><li>Durée max : 24 mois</li></ul></div>
+    <div class="icard"><h3>🏦 3e Pilier</h3><ul><li>Salariés : 7'260 CHF/an</li><li>Indépendants : 36'300 CHF</li><li>Déductible fiscalement</li><li>Retrait : 5 ans avant retraite</li></ul></div>
+    <div class="icard"><h3>👨‍👩‍👧 Allocations Familiales</h3><ul><li>Enfant &lt;16 ans : 190 CHF min</li><li>16-25 ans : 250-290 CHF</li><li>Naissance : 1'600 CHF</li><li>Demande via caisse CAF</li></ul></div>
+  </div>
+  <div class="card" style="max-width:480px;margin:1.5rem auto;text-align:center">
+    <h2>Newsletter</h2>
+    <p>Recevez nos mises à jour mensuelles sur la fiscalité suisse.</p>
+    <input type="email" id="nlemail" placeholder="votre@email.com" style="width:100%;padding:.72rem;margin-top:.9rem;background:rgba(218,165,32,.05);border:1px solid var(--bdr);border-radius:6px;color:#e5e5e5;font-family:inherit">
+    <button class="bsend" style="margin-top:.9rem" onclick="nlsub()">S'inscrire</button>
+  </div>
+</div>
+</div>
 
-        <div class="container">
-            <section class="about">
-                <h2>Bienvenue chez OZformation</h2>
-                <p>
-                    <strong>OZformation</strong> propose une formation complète en comptabilité suisse avec une <strong>structure progressive en 2 niveaux</strong> : Débutant et Confirmé.
-                </p>
-                <p>
-                    13 années d'expérience, 5 ans de formation. Chaque module se divise en deux parties pour une progression naturelle et efficace.
-                </p>
-                <p style="margin-top: 1.5rem; font-size: 1.1rem;"><strong>Structure Tarifaire :</strong></p>
-                <ul>
-                    <li><strong>50 CHF</strong> par période de 45 minutes</li>
-                    <li><strong>Niveau Débutant</strong> : 3-4 périodes généralement</li>
-                    <li><strong>Niveau Confirmé</strong> : 2-4 périodes généralement</li>
-                    <li><strong>80 CHF</strong> par heure de coaching</li>
-                </ul>
-            </section>
+<!-- CALENDRIER -->
+<div id="page-calendrier" class="page">
+<div class="wrap">
+  <h2 class="st">📅 Réserver un Créneau</h2>
+  <p style="text-align:center;color:var(--t2);margin-bottom:1.8rem">Choisissez un jour, sélectionnez un créneau de 45 min et confirmez votre réservation.</p>
+  <div class="calw">
+    <div class="calnav">
+      <button class="cnb" onclick="calPrev()">&#8249;</button>
+      <h3 id="callbl"></h3>
+      <button class="cnb" onclick="calNext()">&#8250;</button>
+    </div>
+    <div class="calgrid" id="calgrid"></div>
 
-            <div class="stats">
-                <div class="stat">
-                    <div class="stat-number">34</div>
-                    <div class="stat-label">Sous-modules (2 niveaux chacun)</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">17 + 5</div>
-                    <div class="stat-label">Modules + Spécialisations</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">236</div>
-                    <div class="stat-label">Périodes totales</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">2 Niveaux</div>
-                    <div class="stat-label">Débutant & Confirmé</div>
-                </div>
-            </div>
-
-            <section class="about" style="margin-top: 2rem;">
-                <h2>Avantages de la Structure par Niveaux</h2>
-                <ul>
-                    <li><strong>Progression Graduelle</strong> : Commencez par les fondamentaux</li>
-                    <li><strong>Flexibilité</strong> : Achetez chaque niveau indépendamment</li>
-                    <li><strong>Clarté</strong> : Savez exactement ce que vous maîtriserez</li>
-                    <li><strong>Validation</strong> : Certificats par niveau de compétence</li>
-                </ul>
-            </section>
-        </div>
+    <div class="slsec" id="slsec">
+      <h4 id="sltitle">Créneaux disponibles</h4>
+      <div class="sltr"><div class="sltrt">🌅 Matin — 08h30 à 11h30</div><div class="slrow" id="sl0"></div></div>
+      <div class="sltr"><div class="sltrt">☀️ Midi — 13h00 à 14h30</div><div class="slrow" id="sl1"></div></div>
+      <div class="sltr"><div class="sltrt">🌆 Après-midi — 16h30 à 18h00</div><div class="slrow" id="sl2"></div></div>
+      <div class="sltr"><div class="sltrt">🌙 Soirée — 21h00 à 00h00</div><div class="slrow" id="sl3"></div></div>
     </div>
 
-    <!-- ===== PAGE: MODULES ===== -->
-    <div id="page-modules" class="page">
-        <div class="container">
-            <h2 class="section-title">Programme de Formation</h2>
-            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.05rem;">
-                Chaque module se divise en 2 niveaux : Débutant (fondamentaux) + Confirmé (approfondissement)
-            </p>
-
-            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 1400px; margin: 0 auto;" class="modules-page-layout">
-                <!-- MODULES SECTION -->
-                <div>
-                    <div class="modules-grid" id="modules-container" style="grid-template-columns: 1fr;">
-                        <!-- Modules will be inserted here -->
-                    </div>
-                </div>
-
-                <!-- CART SECTION -->
-                <div>
-                    <div class="cart-summary">
-                        <h3>📦 Votre Panier</h3>
-                        <div class="cart-items" id="cart-items-display">
-                            <p style="color: var(--text-secondary); text-align: center; padding: 1rem;">
-                                Aucun module sélectionné
-                            </p>
-                        </div>
-                        <div class="cart-total">Total : <span id="cart-total">0 CHF</span></div>
-                        <button class="btn-checkout" id="btn-checkout" disabled onclick="startCheckout()">
-                            Passer la Commande
-                        </button>
-                        <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-top: 1rem;">
-                            🔒 Paiement sécurisé
-                        </p>
-                    </div>
-                </div>
-            </div>
+    <div class="bkf" id="bkf">
+      <h4>✏️ Confirmer votre réservation</h4>
+      <div class="bkrc" id="bkrc"></div>
+      <div class="frow">
+        <div class="ff"><label>Prénom *</label><input type="text" id="bkp" placeholder="Votre prénom"></div>
+        <div class="ff"><label>Nom *</label><input type="text" id="bkn" placeholder="Votre nom"></div>
+      </div>
+      <div class="frow">
+        <div class="ff"><label>Email *</label><input type="email" id="bke" placeholder="votre@email.com"></div>
+        <div class="ff"><label>Téléphone</label><input type="tel" id="bkt" placeholder="+41 79 000 00 00"></div>
+      </div>
+      <div class="frow full">
+        <div class="ff">
+          <label>Module souhaité</label>
+          <select id="bkm">
+            <option value="">-- Sélectionnez --</option>
+            <option>Module 1 – Structure et Organisation Comptable</option>
+            <option>Module 2 – Journalisation d'Écritures</option>
+            <option>Module 3 – Commerce de Marchandises</option>
+            <option>Module 4 – TVA</option>
+            <option>Module 5 – Pertes sur Débiteur et Ducroire</option>
+            <option>Module 6 – Intérêts et Monnaies Étrangères</option>
+            <option>Module 7 – Décompte TVA</option>
+            <option>Module 8 – Variation de Stock</option>
+            <option>Module 9 – Actifs Immobilisés et Amortissements</option>
+            <option>Module 10 – Écritures Transitoires</option>
+            <option>Module 11 – Titres de Rendement</option>
+            <option>Module 12 – Immeubles de Rendement</option>
+            <option>Module 13 – Raison Individuelle</option>
+            <option>Module 14 – SNC</option>
+            <option>Module 15 – SARL</option>
+            <option>Module 16 – SA</option>
+            <option>Module 17 – IA et IT</option>
+            <option>Spécialisation S1 – AVS</option>
+            <option>Spécialisation S2 – LPP</option>
+            <option>Spécialisation S3 – Assurance-Chômage</option>
+            <option>Spécialisation S4 – Autres Assurances</option>
+            <option>Spécialisation S5 – Fiches de Salaires</option>
+            <option>Coaching individuel</option>
+          </select>
         </div>
+      </div>
+      <div class="frow full">
+        <div class="ff">
+          <label>Niveau</label>
+          <select id="bkniv">
+            <option value="">-- Sélectionnez --</option>
+            <option>Débutant</option>
+            <option>Confirmé</option>
+            <option>Coaching individuel</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow full">
+        <div class="ff"><label>Message / Précisions</label><textarea id="bkmsg" rows="3" placeholder="Informations complémentaires..."></textarea></div>
+      </div>
+      <button class="bconf" onclick="confirmBk()">✅ Confirmer la réservation</button>
     </div>
 
-    <!-- ===== PAGE: CONTACT ===== -->
-    <div id="page-contact" class="page">
-        <div class="container">
-            <h2 class="section-title">Contact</h2>
-
-            <div style="max-width: 600px; margin: 0 auto;">
-                <div class="about">
-                    <h2>Nous Contacter</h2>
-                    <form id="contact-form" style="text-align: left; margin-top: 1.5rem;">
-                        <div style="margin-bottom: 1.5rem;">
-                            <label style="display: block; margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">Nom *</label>
-                            <input type="text" required style="width: 100%; padding: 0.8rem; background: rgba(218, 165, 32, 0.05); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-family: inherit;">
-                        </div>
-                        <div style="margin-bottom: 1.5rem;">
-                            <label style="display: block; margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">Email *</label>
-                            <input type="email" required style="width: 100%; padding: 0.8rem; background: rgba(218, 165, 32, 0.05); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-family: inherit;">
-                        </div>
-                        <div style="margin-bottom: 1.5rem;">
-                            <label style="display: block; margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">Message *</label>
-                            <textarea required style="width: 100%; padding: 0.8rem; background: rgba(218, 165, 32, 0.05); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-family: inherit; resize: vertical; min-height: 100px;"></textarea>
-                        </div>
-                        <button type="submit" style="background: var(--primary); color: var(--bg-dark); padding: 0.85rem 2rem; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; width: 100%;">Envoyer</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+    <div class="bkok" id="bkok">
+      <div class="bkokicon">🎉</div>
+      <div class="bkokt">Réservation confirmée !</div>
+      <div class="bkokdet" id="bkokdet"></div>
+      <p style="color:var(--t2);font-size:.85rem">Confirmation par email dans les 24h.</p>
+      <button class="bnewbk" onclick="resetBk()">Nouvelle réservation</button>
     </div>
+  </div>
+</div>
+</div>
 
-    <!-- ===== PAGE: NEWSLETTER ===== -->
-    <div id="page-newsletter" class="page">
-        <div class="container">
-            <h2 class="section-title">Informations Essentielles</h2>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
-                <div class="about" style="padding: 1.5rem;">
-                    <h3 style="color: var(--primary); margin-bottom: 1rem;">🇨🇭 AVS 2025</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Seuil :</strong> 3'455 CHF/an</p>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Cotisation :</strong> 8.7%</p>
-                    <p style="font-size: 0.9rem;"><strong>Âge retraite :</strong> 65H, 64F</p>
-                </div>
-
-                <div class="about" style="padding: 1.5rem;">
-                    <h3 style="color: var(--primary); margin-bottom: 1rem;">💼 LPP 2025</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Seuil :</strong> 22'050 CHF/an</p>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Cotisation :</strong> 12-18%</p>
-                    <p style="font-size: 0.9rem;"><strong>Capital min :</strong> 6'650 CHF</p>
-                </div>
-
-                <div class="about" style="padding: 1.5rem;">
-                    <h3 style="color: var(--primary); margin-bottom: 1rem;">📊 TVA 2025</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Seuil :</strong> 100'000 CHF</p>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Normal :</strong> 8.1%</p>
-                    <p style="font-size: 0.9rem;"><strong>Réduit :</strong> 2.5% / 3.7%</p>
-                </div>
-            </div>
-        </div>
+<!-- PANIER -->
+<div id="page-panier" class="page">
+<div class="wrap">
+  <h2 class="st">🛒 Mon Panier</h2>
+  <div id="fcart"></div>
+  <div id="fcarts" style="display:none">
+    <div class="tbox">
+      <div class="tr"><span>Articles</span><strong id="tqty">0</strong></div>
+      <div class="tr trfin"><span>Total commande</span><strong id="tchf">0 CHF</strong></div>
+      <div class="cacts">
+        <button class="border" onclick="checkout()">✅ Passer la commande</button>
+        <button class="bclr" onclick="clearCart()">🗑️ Vider le panier</button>
+      </div>
+      <p style="color:var(--t2);font-size:.78rem;text-align:center;margin-top:.9rem">🔒 Paiement sécurisé &middot; Réponse sous 24h</p>
     </div>
+  </div>
+</div>
+</div>
 
-    <!-- ===== FOOTER ===== -->
-    <footer>
-        <p>&copy; 2025 <span class="footer-brand">OZformation</span> • Comptabilité Suisse • Genève</p>
-        <p>Formation Débutant & Confirmé • Coaching • Expertise</p>
-        <p style="margin-top: 0.5rem; font-size: 0.85rem;">
-            Contact : <a href="mailto:contact@ozformation.com" style="color: var(--primary); text-decoration: none;">contact@ozformation.com</a>
-        </p>
-    </footer>
+<footer>
+  <p>&copy; 2025 <strong style="color:var(--g)">OZformation</strong> &nbsp;&middot;&nbsp; Comptabilité Suisse &nbsp;&middot;&nbsp; Genève</p>
+  <p>Formation Débutant &amp; Confirmé &nbsp;&middot;&nbsp; Coaching &nbsp;&middot;&nbsp; Expertise</p>
+  <p style="margin-top:.7rem"><a href="mailto:contact@ozformation.com">contact@ozformation.com</a></p>
+</footer>
 
-    <script>
-        // ===== MODULES DATA WITH LEVELS =====
-        const modules = [
-            {
-                id: 1,
-                num: 1,
-                title: "Structure et Organisation Comptable",
-                total_periods: 6,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Les Fondamentaux", topics: ["Le bilan et comptes du bilan", "Compte de Résultat et comptes de gestion"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Approfondissement", topics: ["Plan comptable et sa structure", "Gestion et archivage des pièces"] }
-                ]
-            },
-            {
-                id: 2,
-                num: 2,
-                title: "Journalisation d'Écritures",
-                total_periods: 6,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Les Écritures Simples", topics: ["Comptabilisation au Journal", "Débit/Crédit – maîtriser les bases"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Cycle Comptable", topics: ["Écritures multiples", "Cycle complet et extourne"] }
-                ]
-            },
-            {
-                id: 3,
-                num: 3,
-                title: "Commerce de Marchandises",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Achats/Ventes", topics: ["Comptabiliser achats et ventes"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Stock et Résultat", topics: ["Variation de stock", "Valorisation"] }
-                ]
-            },
-            {
-                id: 4,
-                num: 4,
-                title: "TVA - Taxe sur Valeur Ajoutée",
-                total_periods: 8,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Principes et Taux", topics: ["Système TVA suisse", "TVA sur ventes/achats"] },
-                    { name: "B - Confirmé", periods: 4, price: 200, description: "Décomptes et Déclarations", topics: ["Décompte ordinaire/forfaitaire", "Formulaire 310"] }
-                ]
-            },
-            {
-                id: 5,
-                num: 5,
-                title: "Pertes sur Débiteur et Ducroire",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Intérêts moratoires", "Concepts de base"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Cas Avancés", topics: ["Ducroire et provisions", "Écritures complexes"] }
-                ]
-            },
-            {
-                id: 6,
-                num: 6,
-                title: "Intérêts et Monnaies Étrangères",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Calculs Simples", topics: ["Calculs d'intérêts", "Concepts de base"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Opérations de Change", topics: ["Taux de change", "Différences de cours"] }
-                ]
-            },
-            {
-                id: 7,
-                num: 7,
-                title: "Décompte TVA",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Décompte Forfaitaire", topics: ["Système forfaitaire", "Calcul simple"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Méthode Ordinaire", topics: ["Décompte ordinaire", "Procédures officielles"] }
-                ]
-            },
-            {
-                id: 8,
-                num: 8,
-                title: "Variation de Stock",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Inventaire Permanent", topics: ["Méthode permanente", "Concepts"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Inventaire Intermittent", topics: ["Méthode intermittente", "Valorisation"] }
-                ]
-            },
-            {
-                id: 9,
-                num: 9,
-                title: "Actifs Immobilisés & Amortissements",
-                total_periods: 8,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Fondamentaux", topics: ["Concepts d'amortissement", "Linéaire basique"] },
-                    { name: "B - Confirmé", periods: 4, price: 200, description: "Avancé", topics: ["Amortissement dégressif", "Cessions d'actifs"] }
-                ]
-            },
-            {
-                id: 10,
-                num: 10,
-                title: "Écritures Transitoires",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Simples", topics: ["Écritures transitoires basiques"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Proportionnelles", topics: ["Écritures proportionnelles", "Cas complexes"] }
-                ]
-            },
-            {
-                id: 11,
-                num: 11,
-                title: "Titres de Rendement",
-                total_periods: 8,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Actions et Obligations", topics: ["Actions et dividendes", "Obligations basiques"] },
-                    { name: "B - Confirmé", periods: 4, price: 200, description: "Portefeuille", topics: ["Gestion de portefeuille", "Différences de cours"] }
-                ]
-            },
-            {
-                id: 12,
-                num: 12,
-                title: "Immeubles de Rendement",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Achats/Ventes", topics: ["Achat et vente d'immeubles"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Gestion", topics: ["Rendement global", "Gestion comptable"] }
-                ]
-            },
-            {
-                id: 13,
-                num: 13,
-                title: "Entreprise en Raison Individuelle",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Structure juridique", "Aspects légaux"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Comptabilité", topics: ["Comptes privés", "Clôture des comptes"] }
-                ]
-            },
-            {
-                id: 14,
-                num: 14,
-                title: "SNC - Société en Nom Collectif",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Structure SNC", "Aspects légaux"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Comptabilité", topics: ["Comptes privés", "Répartition"] }
-                ]
-            },
-            {
-                id: 15,
-                num: 15,
-                title: "SARL - Société à Responsabilité Limitée",
-                total_periods: 8,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Fondamentaux", topics: ["Structure SARL", "Aspects légaux"] },
-                    { name: "B - Confirmé", periods: 4, price: 200, description: "Avancé", topics: ["Réserves légales", "Dividendes"] }
-                ]
-            },
-            {
-                id: 16,
-                num: 16,
-                title: "SA - Société Anonyme",
-                total_periods: 8,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Fondamentaux", topics: ["Structure SA", "Aspects légaux"] },
-                    { name: "B - Confirmé", periods: 4, price: 200, description: "Avancé", topics: ["Réserves", "Distribution"] }
-                ]
-            },
-            {
-                id: 17,
-                num: 17,
-                title: "IA-1 : IT & Intelligence Artificielle",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Concepts", topics: ["Qu'est-ce que l'IA ?", "Applications basiques"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Avancé", topics: ["IA en comptabilité", "Limites et éthique"] }
-                ]
-            },
-            {
-                id: "S1",
-                num: "S1",
-                title: "Spécialisation : 1er Pilier (AVS)",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Principes", topics: ["Seuils AVS", "Cotisations basiques"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Prestations", topics: ["Rentes et prestations", "Démarches admin"] }
-                ]
-            },
-            {
-                id: "S2",
-                num: "S2",
-                title: "Spécialisation : 2e Pilier (LPP)",
-                total_periods: 4,
-                levels: [
-                    { name: "A - Débutant", periods: 2, price: 100, description: "Fondamentaux", topics: ["Système LPP", "Obligatoriété"] },
-                    { name: "B - Confirmé", periods: 2, price: 100, description: "Avancé", topics: ["Cotisations", "Libre passage"] }
-                ]
-            },
-            {
-                id: "S3",
-                num: "S3",
-                title: "Spécialisation : Assurance-Chômage",
-                total_periods: 6,
-                levels: [
-                    { name: "A - Débutant", periods: 3, price: 150, description: "Basique", topics: ["Cotisations AC", "Concepts"] },
-                    { name: "B - Confirmé", periods: 3, price: 150, description: "Avancé", topics: ["Allocations", "Accidents-travail"] }
-                ]
-            },
-            {
-                id: "S4",
-                num: "S4",
-                title: "Spécialisation : Autres Assurances",
-                total_periods: 2,
-                levels: [
-                    { name: "A - Débutant", periods: 1, price: 50, description: "3e Pilier & LAMAL", topics: ["3e Pilier", "LAMAL basique"] },
-                    { name: "B - Confirmé", periods: 1, price: 50, description: "Approfondissement", topics: ["Déductions fiscales", "Cas spéciaux"] }
-                ]
-            },
-            {
-                id: "S5",
-                num: "S5",
-                title: "Spécialisation : Fiches de Salaires",
-                total_periods: 8,
-                levels: [
-                    { name: "A - Débutant", periods: 4, price: 200, description: "Création de Fiches", topics: ["Structure de fiche", "Calculs brut/net"] },
-                    { name: "B - Confirmé", periods: 4, price: 200, description: "Cas Spéciaux", topics: ["Cas particuliers", "Certificats annuels"] }
-                ]
-            }
-        ];
+<script>
+/* ═══════════════════════════════════════════════
+   DONNÉES MODULES
+   Titres encodés en unicode pour éviter toute
+   apostrophe ou guillemet qui casserait le HTML
+═══════════════════════════════════════════════ */
+var MD = [
+  {n:1,  t:"Structure et Organisation Comptable",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Les Fondamentaux",      tp:["Le bilan et comptes","Compte de Résultat"]},
+       {b:"Confirmé", p:100,pr:2,d:"Approfondissement",     tp:["Plan comptable","Archivage légal"]}]},
+  {n:2,  t:"Journalisation d\u2019\u00c9critures",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Écritures Simples",      tp:["Journal – débits/crédits","Bases comptables"]},
+       {b:"Confirmé", p:100,pr:2,d:"Cycle Comptable",        tp:["Écritures multiples","Extourne"]}]},
+  {n:3,  t:"Commerce de Marchandises",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Achats et Ventes",       tp:["Comptabiliser achats/ventes"]},
+       {b:"Confirmé", p:100,pr:2,d:"Stock et Résultat",      tp:["Variation de stock","Valorisation"]}]},
+  {n:4,  t:"TVA \u2013 Taxe sur Valeur Ajout\u00e9e",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Principes et Taux",      tp:["Système TVA suisse","TVA ventes/achats"]},
+       {b:"Confirmé", p:200,pr:4,d:"Décomptes et Déclarations",tp:["Méthode ordinaire/forfaitaire","Formulaire 310"]}]},
+  {n:5,  t:"Pertes sur D\u00e9biteur et Ducroire",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Fondamentaux",            tp:["Intérêts moratoires","Concepts"]},
+       {b:"Confirmé", p:100,pr:2,d:"Cas Avancés",             tp:["Ducroire et provisions","Écritures complexes"]}]},
+  {n:6,  t:"Int\u00e9r\u00eats et Monnaies \u00c9trang\u00e8res",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Calculs Simples",         tp:["Calculs d'intérêts"]},
+       {b:"Confirmé", p:100,pr:2,d:"Opérations de Change",   tp:["Taux de change","Différences de cours"]}]},
+  {n:7,  t:"D\u00e9compte TVA",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Méthode Forfaitaire",     tp:["Système forfaitaire"]},
+       {b:"Confirmé", p:100,pr:2,d:"Méthode Ordinaire",      tp:["Décompte ordinaire","Procédures officielles"]}]},
+  {n:8,  t:"Variation de Stock",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Inventaire Permanent",    tp:["Méthode permanente"]},
+       {b:"Confirmé", p:100,pr:2,d:"Inventaire Intermittent",tp:["Méthode intermittente","Valorisation"]}]},
+  {n:9,  t:"Actifs Immobilis\u00e9s et Amortissements",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Fondamentaux",            tp:["Concepts","Amortissement linéaire"]},
+       {b:"Confirmé", p:200,pr:4,d:"Avancé",                 tp:["Amort. dégressif","Cessions d'actifs"]}]},
+  {n:10, t:"\u00c9critures Transitoires",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Simples",                 tp:["Transitoires basiques"]},
+       {b:"Confirmé", p:100,pr:2,d:"Proportionnelles",       tp:["Cas complexes"]}]},
+  {n:11, t:"Titres de Rendement",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Actions et Obligations",  tp:["Actions et dividendes","Obligations"]},
+       {b:"Confirmé", p:200,pr:4,d:"Portefeuille",           tp:["Gestion portefeuille","Diff. de cours"]}]},
+  {n:12, t:"Immeubles de Rendement",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Achats et Ventes",        tp:["Achat/vente immeubles"]},
+       {b:"Confirmé", p:100,pr:2,d:"Gestion Locative",       tp:["Rendement global","Gestion comptable"]}]},
+  {n:13, t:"Entreprise en Raison Individuelle",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Fondamentaux",            tp:["Structure juridique"]},
+       {b:"Confirmé", p:100,pr:2,d:"Comptabilité",           tp:["Comptes privés","Clôture"]}]},
+  {n:14, t:"SNC \u2013 Soci\u00e9t\u00e9 en Nom Collectif",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Fondamentaux",            tp:["Structure SNC"]},
+       {b:"Confirmé", p:100,pr:2,d:"Comptabilité",           tp:["Comptes privés","Répartition"]}]},
+  {n:15, t:"SARL \u2013 Soci\u00e9t\u00e9 \u00e0 Responsabilit\u00e9 Limit\u00e9e",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Fondamentaux",            tp:["Structure SARL"]},
+       {b:"Confirmé", p:200,pr:4,d:"Avancé",                 tp:["Réserves légales","Dividendes"]}]},
+  {n:16, t:"SA \u2013 Soci\u00e9t\u00e9 Anonyme",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Fondamentaux",            tp:["Structure SA"]},
+       {b:"Confirmé", p:200,pr:4,d:"Avancé",                 tp:["Réserves","Distribution"]}]},
+  {n:17, t:"IA-1 \u2013 IT et Intelligence Artificielle",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Concepts",                tp:["Bases de l'IA","Applications"]},
+       {b:"Confirmé", p:100,pr:2,d:"Avancé",                 tp:["IA en comptabilité","Éthique"]}]},
+  {n:"S1",t:"Sp\u00e9cialisation \u2013 1er Pilier AVS",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Principes",               tp:["Seuils AVS","Cotisations"]},
+       {b:"Confirmé", p:100,pr:2,d:"Prestations",            tp:["Rentes","Démarches admin"]}]},
+  {n:"S2",t:"Sp\u00e9cialisation \u2013 2e Pilier LPP",
+   lv:[{b:"Débutant",p:100,pr:2,d:"Fondamentaux",            tp:["Système LPP"]},
+       {b:"Confirmé", p:100,pr:2,d:"Avancé",                 tp:["Cotisations","Libre passage"]}]},
+  {n:"S3",t:"Sp\u00e9cialisation \u2013 Assurance-Ch\u00f4mage",
+   lv:[{b:"Débutant",p:150,pr:3,d:"Basique",                 tp:["Cotisations AC"]},
+       {b:"Confirmé", p:150,pr:3,d:"Avancé",                 tp:["Allocations","Accidents"]}]},
+  {n:"S4",t:"Sp\u00e9cialisation \u2013 Autres Assurances",
+   lv:[{b:"Débutant",p:50, pr:1,d:"3e Pilier",               tp:["3e pilier","LAMAL"]},
+       {b:"Confirmé", p:50, pr:1,d:"Approfondissement",      tp:["Déductions fiscales"]}]},
+  {n:"S5",t:"Sp\u00e9cialisation \u2013 Fiches de Salaires",
+   lv:[{b:"Débutant",p:200,pr:4,d:"Création",                tp:["Structure fiche","Brut/net"]},
+       {b:"Confirmé", p:200,pr:4,d:"Cas Spéciaux",           tp:["Cas particuliers","Certificats"]}]}
+];
 
-        // ===== CART MANAGEMENT =====
-        let cart = JSON.parse(localStorage.getItem('ozformation_cart')) || [];
+/* ═══════════════════════════════════════════════
+   UTILITAIRES
+═══════════════════════════════════════════════ */
+function chf(n){ return n.toLocaleString('fr-CH') + ' CHF'; }
 
-        function updateCartDisplay() {
-            const count = cart.length;
-            const countEl = document.getElementById('cart-count');
-            if (count > 0) {
-                countEl.textContent = count;
-                countEl.style.display = 'flex';
-            } else {
-                countEl.style.display = 'none';
-            }
+function go(id){
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
+  var pg = document.getElementById('page-'+id);
+  if(pg) pg.classList.add('on');
+  document.querySelectorAll('.nb').forEach(function(b){ b.classList.remove('on'); });
+  var nb = document.querySelector('[data-p="'+id+'"]');
+  if(nb) nb.classList.add('on');
+  window.scrollTo(0,0);
+}
 
-            const cartItemsDiv = document.getElementById('cart-items-display');
-            if (cart.length === 0) {
-                cartItemsDiv.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 1rem;">Aucun module sélectionné</p>';
-            } else {
-                let html = '';
-                cart.forEach((item, idx) => {
-                    html += `
-                        <div class="cart-item">
-                            <div class="cart-item-info">
-                                <div class="cart-item-name">${item.moduleTitle}</div>
-                                <div class="cart-item-level">Niveau ${item.level}</div>
-                            </div>
-                            <div>
-                                <div class="cart-item-price">${item.price} CHF</div>
-                                <button class="cart-item-remove" onclick="removeFromCart(${idx})">✕</button>
-                            </div>
-                        </div>
-                    `;
-                });
-                cartItemsDiv.innerHTML = html;
-            }
+/* ═══════════════════════════════════════════════
+   PANIER
+═══════════════════════════════════════════════ */
+var cart = [];
+try{ cart = JSON.parse(localStorage.getItem('ozf_cart')||'[]'); }catch(e){ cart=[]; }
 
-            const total = cart.reduce((sum, item) => sum + item.price, 0);
-            document.getElementById('cart-total').textContent = total + ' CHF';
-            document.getElementById('btn-checkout').disabled = cart.length === 0;
-        }
+function saveCart(){ try{ localStorage.setItem('ozf_cart', JSON.stringify(cart)); }catch(e){} }
 
-        function addToCart(item) {
-            cart.push(item);
-            localStorage.setItem('ozformation_cart', JSON.stringify(cart));
-            updateCartDisplay();
-        }
+function addItem(mi, li){
+  var mod = MD[mi], lv = mod.lv[li];
+  var id  = mi+'_'+li;
+  var ex  = cart.findIndex(function(c){ return c.id===id; });
+  if(ex>=0){ cart[ex].qty++; }
+  else { cart.push({id:id, t:mod.t, b:lv.b, p:lv.p, pr:lv.pr, qty:1}); }
+  saveCart(); refreshCart();
+  var btn = document.querySelector('[data-cid="'+id+'"]');
+  if(btn){
+    btn.textContent='✓ Ajouté'; btn.classList.add('done');
+    setTimeout(function(){ btn.textContent='Ajouter'; btn.classList.remove('done'); }, 1200);
+  }
+}
 
-        function removeFromCart(idx) {
-            cart.splice(idx, 1);
-            localStorage.setItem('ozformation_cart', JSON.stringify(cart));
-            updateCartDisplay();
-        }
+function rmItem(id){
+  cart = cart.filter(function(c){ return c.id!==id; });
+  saveCart(); refreshCart();
+}
 
-        function startCheckout() {
-            const total = cart.reduce((sum, item) => sum + item.price, 0);
-            alert(`Commande de ${cart.length} module(s) - Total: ${total} CHF\n\nRédirection vers paiement sécurisé...`);
-            cart = [];
-            localStorage.setItem('ozformation_cart', JSON.stringify(cart));
-            updateCartDisplay();
-        }
+function incQty(id){
+  var c=cart.find(function(c){ return c.id===id; });
+  if(c){ c.qty++; saveCart(); refreshCart(); }
+}
 
-        // ===== PAGE NAVIGATION =====
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(`page-${pageId}`).classList.add('active');
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
-            window.scrollTo(0, 0);
-        }
+function decQty(id){
+  var c=cart.find(function(c){ return c.id===id; });
+  if(!c) return;
+  if(c.qty<=1){ rmItem(id); } else { c.qty--; saveCart(); refreshCart(); }
+}
 
-        // ===== RENDER MODULES =====
-        function renderModules() {
-            const container = document.getElementById('modules-container');
-            let html = '';
+function clearCart(){
+  if(!cart.length) return;
+  if(confirm('Vider tout le panier ?')){ cart=[]; saveCart(); refreshCart(); }
+}
 
-            modules.forEach(mod => {
-                html += `
-                    <div class="module-card">
-                        <div class="module-number">${mod.num}</div>
-                        <div class="module-title">${mod.title}</div>
-                        <div class="module-total">Total : ${mod.total_periods} périodes (${mod.total_periods * 50} CHF)</div>
-                        
-                        <div class="levels-container">
-                `;
+function checkout(){
+  if(!cart.length){ alert('Panier vide'); return; }
+  var tot=cart.reduce(function(s,c){ return s+c.p*c.qty; },0);
+  var qty=cart.reduce(function(s,c){ return s+c.qty; },0);
+  alert('Commande : '+qty+' module(s)\nTotal : '+chf(tot)+'\n\nRédirection vers paiement sécurisé...');
+  cart=[]; saveCart(); refreshCart();
+}
 
-                mod.levels.forEach((level, idx) => {
-                    const levelType = idx === 0 ? 'beginner' : 'advanced';
-                    const badge = idx === 0 ? 'Débutant' : 'Confirmé';
-                    const badgeClass = idx === 0 ? 'badge-beginner' : 'badge-advanced';
-                    
-                    html += `
-                        <div class="level-card level-${levelType}">
-                            <div class="level-header">
-                                <span class="level-badge ${badgeClass}">${badge}</span>
-                                <span class="level-title">${level.name}</span>
-                            </div>
-                            <div class="level-details">
-                                <p><strong>${level.periods} périodes</strong></p>
-                                <p style="font-size: 0.8rem; color: #999;">${level.periods * 45} min</p>
-                            </div>
-                            <div style="font-size: 0.85rem; color: #aaa; margin: 0.5rem 0;">${level.description}</div>
-                            <ul class="level-topics">
-                                ${level.topics.map(t => `<li>${t}</li>`).join('')}
-                            </ul>
-                            <div class="level-price">${level.price} CHF</div>
-                            <button class="btn-add-level" onclick="addToCart({moduleTitle: '${mod.title}', level: '${badge}', price: ${level.price}, periods: ${level.periods}})">
-                                Ajouter
-                            </button>
-                        </div>
-                    `;
-                });
+function refreshCart(){
+  var qty=cart.reduce(function(s,c){ return s+c.qty; },0);
+  var bd=document.getElementById('cbadge');
+  if(bd){ bd.textContent=qty; bd.style.display=qty>0?'flex':'none'; }
+  refreshMini(); refreshFull();
+}
 
-                html += `
-                        </div>
-                    </div>
-                `;
-            });
+function refreshMini(){
+  var el=document.getElementById('cmini');
+  var tv=document.getElementById('ctotval');
+  var bco=document.getElementById('bco');
+  if(!el) return;
+  if(!cart.length){
+    el.innerHTML='<p style="color:var(--t2);text-align:center;padding:.7rem;font-size:.8rem">Aucun module sélectionné</p>';
+    if(tv) tv.textContent='0 CHF';
+    if(bco) bco.disabled=true;
+    return;
+  }
+  var h='';
+  cart.forEach(function(c){
+    h+='<div class="cmi">'
+      +'<div><div class="cmin">'+c.t+'</div>'
+        +'<div class="cmis">'+c.b+' &middot; '+c.qty+' &times; '+chf(c.p)+'</div></div>'
+      +'<div style="display:flex;align-items:center;gap:.3rem">'
+        +'<span class="cmip">'+chf(c.p*c.qty)+'</span>'
+        +'<button class="cmirm" data-rmid="'+c.id+'">&#10005;</button>'
+      +'</div></div>';
+  });
+  el.innerHTML=h;
+  // Attacher les listeners (évite les onclick inline imbriqués)
+  el.querySelectorAll('.cmirm').forEach(function(btn){
+    btn.addEventListener('click', function(){ rmItem(this.dataset.rmid); });
+  });
+  var tot=cart.reduce(function(s,c){ return s+c.p*c.qty; },0);
+  if(tv) tv.textContent=chf(tot);
+  if(bco) bco.disabled=false;
+}
 
-            container.innerHTML = html;
-        }
+function refreshFull(){
+  var el=document.getElementById('fcart');
+  var sm=document.getElementById('fcarts');
+  if(!el) return;
+  if(!cart.length){
+    el.innerHTML='<div class="cempty"><div class="cempicon">🛒</div>'
+      +'<p style="margin-bottom:1.2rem">Votre panier est vide.</p>'
+      +'<button class="cta" onclick="go(\'modules\')">Voir les modules</button></div>';
+    if(sm) sm.style.display='none';
+    return;
+  }
+  if(sm) sm.style.display='block';
+  var h='<div class="ptable">'
+    +'<div class="ptr phdr">'
+      +'<div>Module</div><div>Quantité</div><div>Prix unit.</div><div>Total</div><div></div>'
+    +'</div>';
+  cart.forEach(function(c){
+    var bc=c.b==='Débutant'?'lbg':'lbr';
+    h+='<div class="ptr">'
+      +'<div data-lbl="Module">'
+        +'<div class="ptitle">'+c.t+'</div>'
+        +'<span class="lb '+bc+'">'+c.b+'</span>'
+        +'<div class="psub">'+c.pr+' période(s) &middot; '+c.pr*45+' min/unité</div>'
+      +'</div>'
+      +'<div data-lbl="Quantité">'
+        +'<div class="qc">'
+          +'<button class="qb" data-qd="'+c.id+'">&#8722;</button>'
+          +'<span class="qv">'+c.qty+'</span>'
+          +'<button class="qb" data-qi="'+c.id+'">+</button>'
+        +'</div>'
+      +'</div>'
+      +'<div class="punit" data-lbl="Prix unit.">'+chf(c.p)+'</div>'
+      +'<div class="pttl" data-lbl="Total">'+chf(c.p*c.qty)+'</div>'
+      +'<div><button class="brmf" data-rmid="'+c.id+'">Supprimer</button></div>'
+    +'</div>';
+  });
+  h+='</div>';
+  el.innerHTML=h;
+  // Listeners sûrs sans onclick inline
+  el.querySelectorAll('.brmf').forEach(function(btn){
+    btn.addEventListener('click', function(){ rmItem(this.dataset.rmid); });
+  });
+  el.querySelectorAll('[data-qi]').forEach(function(btn){
+    btn.addEventListener('click', function(){ incQty(this.dataset.qi); });
+  });
+  el.querySelectorAll('[data-qd]').forEach(function(btn){
+    btn.addEventListener('click', function(){ decQty(this.dataset.qd); });
+  });
+  var tot=cart.reduce(function(s,c){ return s+c.p*c.qty; },0);
+  var qty=cart.reduce(function(s,c){ return s+c.qty; },0);
+  var tq=document.getElementById('tqty'); if(tq) tq.textContent=qty;
+  var tc=document.getElementById('tchf'); if(tc) tc.textContent=chf(tot);
+}
 
-        // ===== INIT =====
-        document.addEventListener('DOMContentLoaded', function() {
-            renderModules();
-            updateCartDisplay();
+/* ═══════════════════════════════════════════════
+   RENDU MODULES
+═══════════════════════════════════════════════ */
+function renderMods(){
+  var g=document.getElementById('mgrid'); if(!g) return;
+  var h='';
+  MD.forEach(function(mod, mi){
+    h+='<div class="mc">'
+      +'<div class="mnum">'+mod.n+'</div>'
+      +'<div class="mtitle">'+mod.t+'</div>'
+      +'<div class="lvls">';
+    mod.lv.forEach(function(lv, li){
+      var id=mi+'_'+li;
+      var bc=li===0?'lbg':'lbr';
+      var lc=li===0?'beg':'adv';
+      var tp=lv.tp.map(function(t){ return '<li>'+t+'</li>'; }).join('');
+      h+='<div class="lv '+lc+'">'
+        +'<span class="lb '+bc+'">'+lv.b+'</span>'
+        +'<div class="lsub">'+lv.d+' &middot; '+lv.pr+' période(s)</div>'
+        +'<ul class="ltopics">'+tp+'</ul>'
+        +'<div class="lprice">'+chf(lv.p)+'</div>'
+        +'<button class="badd" data-cid="'+id+'" data-mi="'+mi+'" data-li="'+li+'">Ajouter</button>'
+      +'</div>';
+    });
+    h+='</div></div>';
+  });
+  g.innerHTML=h;
+  // Un seul listener délégué pour TOUS les boutons Ajouter
+  g.addEventListener('click', function(e){
+    var btn=e.target.closest('.badd');
+    if(!btn) return;
+    addItem(parseInt(btn.dataset.mi), parseInt(btn.dataset.li));
+  });
+}
 
-            document.getElementById('contact-form').addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('Merci ! Nous vous répondrons dans les 24h.');
-                this.reset();
-            });
-        });
-    </script>
+/* ═══════════════════════════════════════════════
+   CALENDRIER
+═══════════════════════════════════════════════ */
+var CY=new Date().getFullYear(), CM=new Date().getMonth();
+var cDate=null, cSlot=null;
+var MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+var JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+var SLOTS=[['08h30','09h15','10h00','10h45'],['13h00','13h45'],['16h30','17h15'],['21h00','21h45','22h30','23h15']];
+var TAKEN={};
+
+function renderCal(){
+  var lbl=document.getElementById('callbl'); if(lbl) lbl.textContent=MOIS[CM]+' '+CY;
+  var grid=document.getElementById('calgrid'); if(!grid) return;
+  var today=new Date();
+  var first=new Date(CY,CM,1).getDay();
+  var off=(first===0)?6:first-1;
+  var days=new Date(CY,CM+1,0).getDate();
+  var h=JOURS.map(function(j){ return '<div class="cdh">'+j+'</div>'; }).join('');
+  for(var i=0;i<off;i++) h+='<div class="cd empty"></div>';
+  for(var d=1;d<=days;d++){
+    var dt=new Date(CY,CM,d);
+    var ds=CY+'-'+pad(CM+1)+'-'+pad(d);
+    var past=dt<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    var cls='cd'+(past?' past':' av')+(dt.toDateString()===today.toDateString()?' tod':'')+(ds===cDate?' sel':'');
+    var dot=(!past)?'<span class="dot"></span>':'';
+    h+='<div class="'+cls+'" data-ds="'+ds+'">'+d+dot+'</div>';
+  }
+  grid.innerHTML=h;
+  // Listener délégué sur la grille
+  grid.onclick=function(e){
+    var cd=e.target.closest('.cd.av');
+    if(cd) pickDate(cd.dataset.ds);
+  };
+}
+
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function pickDate(ds){
+  cDate=ds; cSlot=null; renderCal();
+  var sec=document.getElementById('slsec'); if(sec) sec.classList.add('vis');
+  var parts=ds.split('-');
+  var dt=new Date(parts[0],parts[1]-1,parts[2]);
+  var lbl=dt.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  lbl=lbl.charAt(0).toUpperCase()+lbl.slice(1);
+  var t=document.getElementById('sltitle'); if(t) t.textContent='📅 '+lbl;
+  var taken=TAKEN[ds]||[];
+  var ids=['sl0','sl1','sl2','sl3'];
+  ids.forEach(function(sid,ti){
+    var el=document.getElementById(sid); if(!el) return;
+    el.innerHTML=SLOTS[ti].map(function(sl){
+      var isTk=taken.indexOf(sl)>=0;
+      var cls='slb'+(isTk?' taken':sl===cSlot?' slsel':'');
+      return '<button class="'+cls+'" data-sl="'+sl+'" '+(isTk?'disabled':'')+'>'+
+             (isTk?sl+' (réservé)':sl)+'</button>';
+    }).join('');
+    // Attacher les listeners APRÈS innerHTML — isTk recalculé proprement
+    el.querySelectorAll('.slb:not(.taken)').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        pickSlot(this.getAttribute('data-sl'));
+      });
+    });
+  });
+  sec.scrollIntoView({behavior:'smooth',block:'start'});
+  var bf=document.getElementById('bkf'); if(bf) bf.classList.remove('vis');
+}
+
+function pickSlot(sl){
+  cSlot=sl;
+  document.querySelectorAll('.slb').forEach(function(b){
+    b.classList.toggle('slsel', b.dataset.sl===sl && !b.classList.contains('taken'));
+  });
+  var frm=document.getElementById('bkf'); if(!frm) return;
+  frm.classList.add('vis');
+  var parts=cDate.split('-');
+  var dt=new Date(parts[0],parts[1]-1,parts[2]);
+  var lbl=dt.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  lbl=lbl.charAt(0).toUpperCase()+lbl.slice(1);
+  var rc=document.getElementById('bkrc');
+  if(rc) rc.innerHTML='<strong>📅 Date :</strong> '+lbl+'<br>'
+    +'<strong>⏰ Créneau :</strong> '+sl+' (45 min)<br>'
+    +'<strong>💰 Tarif :</strong> 50 CHF / période &middot; 80 CHF / heure coaching';
+  frm.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function confirmBk(){
+  var prenom=(document.getElementById('bkp')||{}).value||'';
+  var nom=(document.getElementById('bkn')||{}).value||'';
+  var email=(document.getElementById('bke')||{}).value||'';
+  prenom=prenom.trim(); nom=nom.trim(); email=email.trim();
+  if(!prenom||!nom||!email){ alert('Merci de remplir prénom, nom et email.'); return; }
+  if(!cDate||!cSlot){ alert('Sélectionnez un jour et un créneau.'); return; }
+  if(!TAKEN[cDate]) TAKEN[cDate]=[];
+  TAKEN[cDate].push(cSlot);
+  var parts=cDate.split('-');
+  var dt=new Date(parts[0],parts[1]-1,parts[2]);
+  var lbl=dt.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  lbl=lbl.charAt(0).toUpperCase()+lbl.slice(1);
+  var mod=(document.getElementById('bkm')||{}).value||'';
+  var niv=(document.getElementById('bkniv')||{}).value||'';
+  var det=document.getElementById('bkokdet');
+  if(det) det.innerHTML='<strong>👤 Nom :</strong> '+prenom+' '+nom+'<br>'
+    +'<strong>📧 Email :</strong> '+email+'<br>'
+    +'<strong>📅 Date :</strong> '+lbl+'<br>'
+    +'<strong>⏰ Créneau :</strong> '+cSlot+'<br>'
+    +(mod?'<strong>📚 Module :</strong> '+mod+'<br>':'')
+    +(niv?'<strong>🎓 Niveau :</strong> '+niv+'<br>':'')
+    +'<strong>✅ Statut :</strong> En attente de confirmation';
+  var bf=document.getElementById('bkf'); if(bf) bf.classList.remove('vis');
+  var ss=document.getElementById('slsec'); if(ss) ss.classList.remove('vis');
+  var ok=document.getElementById('bkok'); if(ok){ ok.classList.add('vis'); ok.scrollIntoView({behavior:'smooth'}); }
+}
+
+function resetBk(){
+  cDate=null; cSlot=null; renderCal();
+  ['slsec','bkf','bkok'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.classList.remove('vis');
+  });
+  ['bkp','bkn','bke','bkt','bkmsg'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.value='';
+  });
+  ['bkm','bkniv'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.value='';
+  });
+}
+
+function calPrev(){
+  if(CM===0){CM=11;CY--;} else CM--;
+  cDate=null; cSlot=null; renderCal();
+  ['slsec','bkf','bkok'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.remove('vis'); });
+}
+function calNext(){
+  if(CM===11){CM=0;CY++;} else CM++;
+  cDate=null; cSlot=null; renderCal();
+  ['slsec','bkf','bkok'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.remove('vis'); });
+}
+
+/* ═══════════════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════════════ */
+function nlsub(){
+  var el=document.getElementById('nlemail');
+  var v=el?el.value.trim():'';
+  if(!v||!v.includes('@')){ alert('Merci de saisir un email valide.'); return; }
+  alert('Merci ! Vous êtes inscrit(e) à la newsletter OZformation.');
+  if(el) el.value='';
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function(){
+  renderMods();
+  refreshCart();
+  renderCal();
+
+  var cf=document.getElementById('cform');
+  if(cf) cf.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Merci pour votre message !\nNous vous répondrons dans les 24h.');
+    this.reset();
+  });
+});
+</script>
 </body>
 </html>
